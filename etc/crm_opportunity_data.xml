@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 5 Opportunities from Leads -->
+    <record id="opp_1" model="crm.lead">
+        <field name="name">Công ty May mặc An Phước</field>
+        <field name="type">opportunity</field>
+        <field name="user_id" ref="user_sale_1"/>
+        <field name="partner_id" ref="partner_anphuoc"/>
+    </record>
+    <record id="opp_2" model="crm.lead">
+        <field name="name">Công ty Xây dựng Hòa Bình</field>
+        <field name="type">opportunity</field>
+        <field name="user_id" ref="user_sale_2"/>
+        <field name="partner_id" ref="partner_hoabinh"/>
+    </record>
+    <record id="opp_3" model="crm.lead">
+        <field name="name">Công ty Thép Việt</field>
+        <field name="type">opportunity</field>
+        <field name="user_id" ref="user_sale_1"/>
+        <field name="partner_id" ref="partner_thepviet"/>
+    </record>
+    <record id="opp_4" model="crm.lead">
+        <field name="name">Công ty Dệt Thành Công</field>
+        <field name="type">opportunity</field>
+        <field name="user_id" ref="user_sale_2"/>
+        <field name="partner_id" ref="partner_thanhtcong"/>
+    </record>
+    <record id="opp_5" model="crm.lead">
+        <field name="name">Công ty Nhựa Bình Minh</field>
+        <field name="type">opportunity</field>
+        <field name="user_id" ref="user_sale_1"/>
+        <field name="partner_id" ref="partner_binhminh"/>
+    </record>
+    <!-- Partners for Opportunities -->
+    <record id="partner_anphuoc" model="res.partner">
+        <field name="name">Công ty May mặc An Phước</field>
+    </record>
+    <record id="partner_hoabinh" model="res.partner">
+        <field name="name">Công ty Xây dựng Hòa Bình</field>
+    </record>
+    <record id="partner_thepviet" model="res.partner">
+        <field name="name">Công ty Thép Việt</field>
+    </record>
+    <record id="partner_thanhtcong" model="res.partner">
+        <field name="name">Công ty Dệt Thành Công</field>
+    </record>
+    <record id="partner_binhminh" model="res.partner">
+        <field name="name">Công ty Nhựa Bình Minh</field>
+    </record>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_sale_order_template_view_form_hse" model="ir.ui.view">
+        <field name="name">sale.order.template.hse.form</field>
+        <field name="model">sale.order.template</field>
+        <field name="inherit_id" ref="sale_management.sale_order_template_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='so_confirmation']" position="after">
+                    <group>
+                        <field name="contract_form_id"/>
+                    </group>
+                </xpath>
+            <xpath expr="//sheet/div[@name='sale_order_template_title']" position="after">
+                <group><field name='number_quotation'/></group>
+            </xpath>
+            <xpath expr="//field[@name='sale_order_template_line_ids']//tree//field[@name='display_type']" position="after">
+                <field name='stt'/>
+            </xpath>
+            <xpath expr="//field[@name='sale_order_template_line_ids']//tree//field[@name='name']" position="after">
+                <field name='frequency'/>
+            </xpath>
+            <xpath expr="//field[@name='mail_template_id']" position="after">
+                <field name='have_frequency'/>
+                <!-- <field name='quote_content'/> -->
+
+            </xpath>
+
+            <!--			-->
+            <xpath expr="//field[@name='sale_order_template_line_ids']//tree" position="inside">
+                <field name="tax_ids" widget="many2many_tags" optional="show" options="{'no_create': True}"/>
+                <field name="sale_order_template_id"/>
+            </xpath>
+            <!-- 			<xpath expr="//field[@name='sale_order_template_line_ids']//tree/field[@name='display_type']" position="attributes">
+                            <attribute name="optional">hide</attribute>
+                            <attribute name="invisible">0</attribute>
+                        </xpath>
+                        <xpath expr="//field[@name='sale_order_template_line_ids']//tree/field[@name='company_id']" position="attributes">
+                            <attribute name="optional">hide</attribute>
+                            <attribute name="invisible">0</attribute>
+                        </xpath>
+                        <xpath expr="//field[@name='sale_order_template_line_ids']//tree/field[@name='product_uom_category_id']" position="attributes">
+                            <attribute name="optional">hide</attribute>
+                            <attribute name="invisible">0</attribute>
+                        </xpath> -->
+        </field>
+    </record>
+
+</odoo>

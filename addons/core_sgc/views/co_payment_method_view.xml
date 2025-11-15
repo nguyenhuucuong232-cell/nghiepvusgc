@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="co_payment_method_form_view" model="ir.ui.view">
+            <field name="name">co.payment.method.form</field>
+            <field name="model">co.payment.method</field>
+            <field name="arch" type="xml">
+                <form string="Payment Method">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="type"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="co_payment_method_tree_view" model="ir.ui.view">
+            <field name="name">co.payment.method.tree</field>
+            <field name="model">co.payment.method</field>
+            <field name="arch" type="xml">
+                <tree string="Payment Method">
+                    <field name="name"/>
+                    <field name="type"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="co_payment_method_search_view" model="ir.ui.view">
+            <field name="name">co.payment.method.search</field>
+            <field name="model">co.payment.method</field>
+            <field name="arch" type="xml">
+                <search string="Payment Method">
+                    <field name="name"/>
+                    <field name="type"/>
+                    <filter name="active" string="Active Field" domain="[('active','=',True)]"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Active Field" name="group_active" domain="[]" context="{'group_by':'active'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="co_payment_method_act_window" model="ir.actions.act_window">
+            <field name="name">Payment Method</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">co.payment.method</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Payment Method.
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_co_payment_method" name="Payment Method" parent="account.menu_finance_configuration" action="co_payment_method_act_window"/>
+    </data>
+</odoo>

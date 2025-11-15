@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <!-- Tạo user accounts cho nhân viên Nam Việt -->
+    <record id="user_it_manager_nv" model="res.users">
+        <field name="name">Phạm Văn Đức</field>
+        <field name="login">pham.van.duc@namviet.com</field>
+        <field name="email">pham.van.duc@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_erp_manager'), ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_it_1_nv" model="res.users">
+        <field name="name">Nguyễn Thị Lan</field>
+        <field name="login">nguyen.thi.lan@namviet.com</field>
+        <field name="email">nguyen.thi.lan@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_it_2_nv" model="res.users">
+        <field name="name">Trần Văn Minh</field>
+        <field name="login">tran.van.minh@namviet.com</field>
+        <field name="email">tran.van.minh@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_it_3_nv" model="res.users">
+        <field name="name">Lê Thị Hoa</field>
+        <field name="login">le.thi.hoa@namviet.com</field>
+        <field name="email">le.thi.hoa@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_it_4_nv" model="res.users">
+        <field name="name">Hoàng Văn Tùng</field>
+        <field name="login">hoang.van.tung@namviet.com</field>
+        <field name="email">hoang.van.tung@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_hr_manager_nv" model="res.users">
+        <field name="name">Đỗ Văn Sơn</field>
+        <field name="login">do.van.son@namviet.com</field>
+        <field name="email">do.van.son@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('hr.group_hr_manager'), ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_hr_1_nv" model="res.users">
+        <field name="name">Vũ Thị Mai</field>
+        <field name="login">vu.thi.mai@namviet.com</field>
+        <field name="email">vu.thi.mai@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_hr_2_nv" model="res.users">
+        <field name="name">Bùi Văn Hải</field>
+        <field name="login">bui.van.hai@namviet.com</field>
+        <field name="email">bui.van.hai@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_hr_3_nv" model="res.users">
+        <field name="name">Đinh Thị Linh</field>
+        <field name="login">dinh.thi.linh@namviet.com</field>
+        <field name="email">dinh.thi.linh@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_hr_4_nv" model="res.users">
+        <field name="name">Ngô Văn Đức</field>
+        <field name="login">ngo.van.duc@namviet.com</field>
+        <field name="email">ngo.van.duc@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_finance_manager_nv" model="res.users">
+        <field name="name">Trương Thị Nga</field>
+        <field name="login">truong.thi.nga@namviet.com</field>
+        <field name="email">truong.thi.nga@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_finance_1_nv" model="res.users">
+        <field name="name">Lý Văn Phong</field>
+        <field name="login">ly.van.phong@namviet.com</field>
+        <field name="email">ly.van.phong@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_finance_2_nv" model="res.users">
+        <field name="name">Tô Thị Quyên</field>
+        <field name="login">to.thi.quyen@namviet.com</field>
+        <field name="email">to.thi.quyen@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_finance_3_nv" model="res.users">
+        <field name="name">Đặng Văn Sơn</field>
+        <field name="login">dang.van.son@namviet.com</field>
+        <field name="email">dang.van.son@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_finance_4_nv" model="res.users">
+        <field name="name">Mai Thị Trang</field>
+        <field name="login">mai.thi.trang@namviet.com</field>
+        <field name="email">mai.thi.trang@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_sales_manager_nv" model="res.users">
+        <field name="name">Vương Văn Tùng</field>
+        <field name="login">vuong.van.tung@namviet.com</field>
+        <field name="email">vuong.van.tung@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_sales_1_nv" model="res.users">
+        <field name="name">Châu Thị Uyên</field>
+        <field name="login">chau.thi.uyen@namviet.com</field>
+        <field name="email">chau.thi.uyen@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_sales_2_nv" model="res.users">
+        <field name="name">Lâm Văn Vinh</field>
+        <field name="login">lam.van.vinh@namviet.com</field>
+        <field name="email">lam.van.vinh@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_sales_3_nv" model="res.users">
+        <field name="name">Hà Thị Xuân</field>
+        <field name="login">ha.thi.xuan@namviet.com</field>
+        <field name="email">ha.thi.xuan@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_sales_4_nv" model="res.users">
+        <field name="name">Đào Văn Yên</field>
+        <field name="login">dao.van.yen@namviet.com</field>
+        <field name="email">dao.van.yen@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_marketing_manager_nv" model="res.users">
+        <field name="name">Phan Thị Ánh</field>
+        <field name="login">phan.thi.anh@namviet.com</field>
+        <field name="email">phan.thi.anh@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_marketing_1_nv" model="res.users">
+        <field name="name">Thái Văn Bình</field>
+        <field name="login">thai.van.binh@namviet.com</field>
+        <field name="email">thai.van.binh@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_marketing_2_nv" model="res.users">
+        <field name="name">La Thị Châu</field>
+        <field name="login">la.thi.chau@namviet.com</field>
+        <field name="email">la.thi.chau@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_marketing_3_nv" model="res.users">
+        <field name="name">Tăng Văn Đức</field>
+        <field name="login">tang.van.duc@namviet.com</field>
+        <field name="email">tang.van.duc@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_marketing_4_nv" model="res.users">
+        <field name="name">Cao Thị Em</field>
+        <field name="login">cao.thi.em@namviet.com</field>
+        <field name="email">cao.thi.em@namviet.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+</data>
+</odoo>

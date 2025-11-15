@@ -1,0 +1,82 @@
+===============================================================================
+🔐 THÔNG TIN ĐĂNG NHẬP NHANH - ODOO 19 MÔI TRƯỜNG
+===============================================================================
+
+🌐 URL: http://localhost:10019
+📊 Database: odoo19 (CHỈ CÓ 1 DATABASE DUY NHẤT)
+🔑 Master Password: minhng.info
+
+===============================================================================
+👤 ADMIN CHÍNH (QUẢN TRỊ HỆ THỐNG)
+===============================================================================
+Username: admin
+Password: admin
+
+Quyền hạn: Quản trị toàn bộ, truy cập tất cả 10 công ty môi trường
+
+===============================================================================
+🏢 10 TÀI KHOẢN CÔNG TY MÔI TRƯỜNG
+===============================================================================
+
+1️⃣  Quan Trắc Xanh (TP.HCM)
+   Username: quantrac.xanh
+   Password: xanh2025
+
+2️⃣  MTLD Miền Nam (Tiền Giang)
+   Username: mtld.miennam
+   Password: laodong2025
+
+3️⃣  Nước Thải Đồng Nai
+   Username: nuocthai.dongnai
+   Password: nuoc2025
+
+4️⃣  Tư Vấn Bền Vững (Bình Dương)
+   Username: tuvan.benvung
+   Password: benvung2025
+
+5️⃣  Khí Carbon (Cần Thơ)
+   Username: khi.carbon
+   Password: carbon2025
+
+6️⃣  Phân Tích Miền Tây (Sóc Trăng)
+   Username: phantich.mientay
+   Password: lab2025
+
+7️⃣  Quan Trắc Vũng Tàu
+   Username: quantrac.vungtau
+   Password: ohs2025
+
+8️⃣  Giải Pháp Nước (Bình Dương)
+   Username: giaiphap.nuoc
+   Password: urban2025
+
+9️⃣  Đánh Giá EIA (Vĩnh Long)
+   Username: danhgia.eia
+   Password: eia2025
+
+🔟 Nghiên Cứu MT (An Giang)
+   Username: nghiencuu.mt
+   Password: tech2025
+
+===============================================================================
+📝 QUY TẮC MẬT KHẨU: [keyword]2025
+📝 QUY TẮC USERNAME: [linhvuc].[vitri]
+===============================================================================
+
+💡 Mẹo: Tất cả password đều kết thúc bằng "2025"
+💡 Tất cả username đều dễ nhớ theo lĩnh vực công ty
+
+===============================================================================
+🚀 NHANH CHÓNG TẠO DATABASE & CÔNG TY
+===============================================================================
+
+bash /home/sgc/odoo-19-docker-compose/scripts/full_setup_guide.sh
+
+===============================================================================
+📚 XEM HƯỚNG DẪN CHI TIẾT
+===============================================================================
+
+cat /home/sgc/odoo-19-docker-compose/COMPANY_LOGIN_INFO.md
+cat /home/sgc/odoo-19-docker-compose/ENVIRONMENTAL_COMPANIES.md
+
+===============================================================================

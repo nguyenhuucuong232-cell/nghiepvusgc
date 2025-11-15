@@ -1,0 +1,237 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <!-- 25 employee records cho CÔNG TY CỔ PHẦN AN TOÀN SỨC KHỎE MÔI TRƯỜNG NAM VIỆT (company_id=3) -->
+
+    <!-- IT -->
+    <record id="employee_it_manager_atmtnv" model="hr.employee">
+        <field name="name">Nguyễn Văn Hùng</field>
+        <field name="user_id" ref="user_it_manager_atmtnv"/>
+        <field name="department_id" ref="department_it_atmtnv"/>
+        <field name="job_title">IT Manager</field>
+        <field name="work_email">nguyen.van.hung@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_it_1_atmtnv" model="hr.employee">
+        <field name="name">Trần Thị Linh</field>
+        <field name="user_id" ref="user_it_1_atmtnv"/>
+        <field name="department_id" ref="department_it_atmtnv"/>
+        <field name="job_title">IT Specialist</field>
+        <field name="work_email">tran.thi.linh@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_it_2_atmtnv" model="hr.employee">
+        <field name="name">Lê Văn Khoa</field>
+        <field name="user_id" ref="user_it_2_atmtnv"/>
+        <field name="department_id" ref="department_it_atmtnv"/>
+        <field name="job_title">System Administrator</field>
+        <field name="work_email">le.van.khoa@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_it_3_atmtnv" model="hr.employee">
+        <field name="name">Phạm Thị Mai</field>
+        <field name="user_id" ref="user_it_3_atmtnv"/>
+        <field name="department_id" ref="department_it_atmtnv"/>
+        <field name="job_title">Network Engineer</field>
+        <field name="work_email">pham.thi.mai@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_it_4_atmtnv" model="hr.employee">
+        <field name="name">Hoàng Văn Nam</field>
+        <field name="user_id" ref="user_it_4_atmtnv"/>
+        <field name="department_id" ref="department_it_atmtnv"/>
+        <field name="job_title">Software Developer</field>
+        <field name="work_email">hoang.van.nam@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- HR -->
+    <record id="employee_hr_manager_atmtnv" model="hr.employee">
+        <field name="name">Đỗ Thị Phương</field>
+        <field name="user_id" ref="user_hr_manager_atmtnv"/>
+        <field name="department_id" ref="department_hr_atmtnv"/>
+        <field name="job_title">HR Manager</field>
+        <field name="work_email">do.thi.phuong@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_hr_1_atmtnv" model="hr.employee">
+        <field name="name">Vũ Văn Quang</field>
+        <field name="user_id" ref="user_hr_1_atmtnv"/>
+        <field name="department_id" ref="department_hr_atmtnv"/>
+        <field name="job_title">HR Specialist</field>
+        <field name="work_email">vu.van.quang@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_hr_2_atmtnv" model="hr.employee">
+        <field name="name">Bùi Thị Thu</field>
+        <field name="user_id" ref="user_hr_2_atmtnv"/>
+        <field name="department_id" ref="department_hr_atmtnv"/>
+        <field name="job_title">Recruitment Officer</field>
+        <field name="work_email">bui.thi.thu@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_hr_3_atmtnv" model="hr.employee">
+        <field name="name">Đinh Văn Tài</field>
+        <field name="user_id" ref="user_hr_3_atmtnv"/>
+        <field name="department_id" ref="department_hr_atmtnv"/>
+        <field name="job_title">Training Coordinator</field>
+        <field name="work_email">dinh.van.tai@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_hr_4_atmtnv" model="hr.employee">
+        <field name="name">Ngô Thị Uyên</field>
+        <field name="user_id" ref="user_hr_4_atmtnv"/>
+        <field name="department_id" ref="department_hr_atmtnv"/>
+        <field name="job_title">HR Assistant</field>
+        <field name="work_email">ngo.thi.uyen@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Finance -->
+    <record id="employee_finance_manager_atmtnv" model="hr.employee">
+        <field name="name">Trương Văn Vinh</field>
+        <field name="user_id" ref="user_finance_manager_atmtnv"/>
+        <field name="department_id" ref="department_finance_atmtnv"/>
+        <field name="job_title">Finance Manager</field>
+        <field name="work_email">truong.van.vinh@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_finance_1_atmtnv" model="hr.employee">
+        <field name="name">Lý Thị Xuân</field>
+        <field name="user_id" ref="user_finance_1_atmtnv"/>
+        <field name="department_id" ref="department_finance_atmtnv"/>
+        <field name="job_title">Accountant</field>
+        <field name="work_email">ly.thi.xuan@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_finance_2_atmtnv" model="hr.employee">
+        <field name="name">Tô Văn Yên</field>
+        <field name="user_id" ref="user_finance_2_atmtnv"/>
+        <field name="department_id" ref="department_finance_atmtnv"/>
+        <field name="job_title">Financial Analyst</field>
+        <field name="work_email">to.van.yen@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_finance_3_atmtnv" model="hr.employee">
+        <field name="name">Đặng Thị Ánh</field>
+        <field name="user_id" ref="user_finance_3_atmtnv"/>
+        <field name="department_id" ref="department_finance_atmtnv"/>
+        <field name="job_title">Budget Officer</field>
+        <field name="work_email">dang.thi.anh@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_finance_4_atmtnv" model="hr.employee">
+        <field name="name">Mai Văn Bình</field>
+        <field name="user_id" ref="user_finance_4_atmtnv"/>
+        <field name="department_id" ref="department_finance_atmtnv"/>
+        <field name="job_title">Finance Assistant</field>
+        <field name="work_email">mai.van.binh@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Sales -->
+    <record id="employee_sales_manager_atmtnv" model="hr.employee">
+        <field name="name">Vương Thị Châu</field>
+        <field name="user_id" ref="user_sales_manager_atmtnv"/>
+        <field name="department_id" ref="department_sales_atmtnv"/>
+        <field name="job_title">Sales Manager</field>
+        <field name="work_email">vuong.thi.chau@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_sales_1_atmtnv" model="hr.employee">
+        <field name="name">Châu Văn Đức</field>
+        <field name="user_id" ref="user_sales_1_atmtnv"/>
+        <field name="department_id" ref="department_sales_atmtnv"/>
+        <field name="job_title">Sales Representative</field>
+        <field name="work_email">chau.van.duc@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_sales_2_atmtnv" model="hr.employee">
+        <field name="name">Lâm Thị Em</field>
+        <field name="user_id" ref="user_sales_2_atmtnv"/>
+        <field name="department_id" ref="department_sales_atmtnv"/>
+        <field name="job_title">Business Development Manager</field>
+        <field name="work_email">lam.thi.em@atmtnv.com</field>
+    <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_sales_3_atmtnv" model="hr.employee">
+        <field name="name">Hà Văn Giang</field>
+        <field name="user_id" ref="user_sales_3_atmtnv"/>
+        <field name="department_id" ref="department_sales_atmtnv"/>
+        <field name="job_title">Account Manager</field>
+        <field name="work_email">ha.van.giang@atmtnv.com</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_sales_4_atmtnv" model="hr.employee">
+        <field name="name">Đào Thị Hoa</field>
+        <field name="user_id" ref="user_sales_4_atmtnv"/>
+        <field name="department_id" ref="department_sales_atmtnv"/>
+        <field name="job_title">Sales Assistant</field>
+        <field name="work_email">dao.thi.hoa@atmtnv.com</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Safety -->
+    <record id="employee_safety_manager_atmtnv" model="hr.employee">
+        <field name="name">Hồ Văn Vinh</field>
+        <field name="user_id" ref="user_safety_manager_atmtnv"/>
+        <field name="department_id" ref="department_safety_atmtnv"/>
+        <field name="job_title">Safety Manager</field>
+        <field name="work_email">ho.van.vinh@atmtnv.com</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_safety_1_atmtnv" model="hr.employee">
+        <field name="name">Nguyễn Thị Xuân</field>
+        <field name="user_id" ref="user_safety_1_atmtnv"/>
+        <field name="department_id" ref="department_safety_atmtnv"/>
+        <field name="job_title">Safety Officer</field>
+        <field name="work_email">nguyen.thi.xuan@atmtnv.com</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_safety_2_atmtnv" model="hr.employee">
+        <field name="name">Trần Văn Yên</field>
+        <field name="user_id" ref="user_safety_2_atmtnv"/>
+        <field name="department_id" ref="department_safety_atmtnv"/>
+        <field name="job_title">Environmental Specialist</field>
+        <field name="work_email">tran.van.yen@atmtnv.com</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_safety_3_atmtnv" model="hr.employee">
+        <field name="name">Lê Thị Ánh</field>
+        <field name="user_id" ref="user_safety_3_atmtnv"/>
+        <field name="department_id" ref="department_safety_atmtnv"/>
+        <field name="job_title">Health &amp; Safety Coordinator</field>
+        <field name="work_email">le.thi.anh@atmtnv.com</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="employee_safety_4_atmtnv" model="hr.employee">
+        <field name="name">Phạm Văn Bình</field>
+        <field name="user_id" ref="user_safety_4_atmtnv"/>
+        <field name="department_id" ref="department_safety_atmtnv"/>
+        <field name="job_title">Safety Assistant</field>
+        <field name="work_email">pham.van.binh@atmtnv.com</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+</data>
+</odoo>

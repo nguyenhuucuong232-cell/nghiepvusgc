@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data noupdate="1">
+		<record id="signed_contract_seq" model="ir.sequence">
+            <field name="name">Signed Contract</field>
+            <field name="code">signed.contract</field>
+            <field name="suffix"></field>
+            <field name="prefix">HĐ[%(year)s]/</field>
+            <field name="padding">5</field>
+        </record>
+        <record id="acceptance_minute_seq" model="ir.sequence">
+            <field name="name">Acceptance minute</field>
+            <field name="code">acceptance.minute</field>
+            <field name="suffix"></field>
+            <field name="prefix">BBNT</field>
+            <field name="padding">5</field>
+        </record>
+
+        <record id="recommend_payment_seq" model="ir.sequence">
+            <field name="name">Recommend payment</field>
+            <field name="code">recommend.payment</field>
+            <field name="suffix"></field>
+            <field name="prefix">DNTT</field>
+            <field name="padding">5</field>
+        </record>
+	</data>
+    <data>
+        <record id="ir_cron_update_custom_discount_sale" model="ir.cron">
+            <field name="name">SALE ORDER: Update total custom discount</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_update_custom_discount_sale()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <!-- Removed `numbercall` for Odoo 19 compatibility (field no longer exists on ir.cron) -->
+            <field name="active">False</field>
+        </record>
+    </data>
+</odoo>

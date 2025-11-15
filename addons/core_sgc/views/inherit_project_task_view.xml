@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="inherit_project_task_view_search" model="ir.ui.view">
+        <field name="name">inherit.project.task.view.search</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form_base"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="customer_code"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherit_view_task_form2" model="ir.ui.view">
+        <field name="name">inherit.view.task.form2</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">999</field>
+        <field name="arch" type="xml">
+            <field name="milestone_id" position="before">
+                <field name="partner_id"/>
+                <field name="address"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="project_task_view_tree_base_inherit" model="ir.ui.view">
+        <field name="name">project.task.view.tree.base.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.project_task_view_tree_main_base"/>
+        <field name="arch" type="xml">
+            <field name="stage_id" position="before">
+                <field name="stage_project_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_inherit_sale_management" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <div class="row mt-5">
+                <div class="col-6">
+                </div>
+                <div class="col-6 text-center">
+                    <p class="m-0">TP. HCM, day.........month.........year.........</p>
+                    <p><b t-esc="doc.env.company.name"/></p>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="report_saleorder_raw" inherit_id="sale.report_saleorder_raw">
+        <xpath expr="." position="replace">
+            <t t-call="biz_client_hsevn.report_bg_mau_atmt_view"/>
+        </xpath>
+    </template>
+
+</odoo>

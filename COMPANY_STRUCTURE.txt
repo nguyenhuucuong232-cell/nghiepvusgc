@@ -1,0 +1,178 @@
+================================================================================
+🏢 CẤU TRÚC TỔ CHỨC CÔNG TY ADMIN - ODOO19
+================================================================================
+
+📅 Ngày tạo: November 8, 2025
+🗄️  Database: odoo19
+🌐 URL: http://localhost:10019
+👤 Admin: admin / admin
+
+================================================================================
+📊 TỔNG QUAN
+================================================================================
+
+✅ Tổng số phòng ban: 9
+✅ Tổng số nhân viên: 50 (bao gồm 9 trưởng phòng)
+
+================================================================================
+🏢 CƠ CẤU PHÒNG BAN
+================================================================================
+
+1️⃣  PHÒNG QUAN TRẮC MÔI TRƯỜNG (QT)
+    👤 Trưởng phòng: Nguyễn Thanh Hùng
+    👥 Số lượng: 15 nhân viên (1 trưởng phòng + 14 nhân viên)
+    📧 Email: hung.nguyen@quantracxanh.vn
+    📱 Chức năng: Quan trắc môi trường nước, không khí, đất
+
+2️⃣  PHÒNG PHÂN TÍCH HÓA (PTH)
+    👤 Trưởng phòng: Nguyễn Trần Minh Toàn
+    👥 Số lượng: 5 nhân viên (1 trưởng phòng + 4 nhân viên)
+    📧 Email: toan.nguyen@quantracxanh.vn
+    🔬 Thuộc: Phòng Thí Nghiệm
+    📱 Chức năng: Phân tích mẫu hóa học, kim loại nặng
+
+3️⃣  PHÒNG PHÂN TÍCH SINH (PTS)
+    👤 Trưởng phòng: Trần Thị Hồng Linh
+    👥 Số lượng: 5 nhân viên (1 trưởng phòng + 4 nhân viên)
+    📧 Email: linh.tran@quantracxanh.vn
+    🔬 Thuộc: Phòng Thí Nghiệm
+    📱 Chức năng: Phân tích sinh học, vi sinh
+
+4️⃣  PHÒNG HÀNH CHÍNH NHÂN SỰ (HCNS)
+    👤 Trưởng phòng: Lê Văn Nam
+    👥 Số lượng: 5 nhân viên (1 trưởng phòng + 4 nhân viên)
+    📧 Email: nam.le@quantracxanh.vn
+    📱 Chức năng: Quản lý nhân sự, hành chính văn phòng
+
+5️⃣  PHÒNG KẾ TOÁN TÀI CHÍNH (KTTC)
+    👤 Trưởng phòng: Phạm Thị Mai
+    👥 Số lượng: 4 nhân viên (1 trưởng phòng + 3 nhân viên)
+    📧 Email: mai.pham@quantracxanh.vn
+    📱 Chức năng: Kế toán, tài chính, thuế
+
+6️⃣  PHÒNG KINH DOANH (KD)
+    👤 Trưởng phòng: Hoàng Đức Cường
+    👥 Số lượng: 6 nhân viên (1 trưởng phòng + 5 nhân viên)
+    📧 Email: cuong.hoang@quantracxanh.vn
+    📱 Chức năng: Tìm kiếm khách hàng, chăm sóc dự án
+
+7️⃣  PHÒNG KỸ THUẬT (KT)
+    👤 Trưởng phòng: Vũ Quốc Đạt
+    👥 Số lượng: 5 nhân viên (1 trưởng phòng + 4 nhân viên)
+    📧 Email: dat.vu@quantracxanh.vn
+    📱 Chức năng: Hỗ trợ kỹ thuật, bảo trì thiết bị
+
+8️⃣  PHÒNG IT (IT)
+    👤 Trưởng phòng: Đặng Minh Khoa
+    👥 Số lượng: 3 nhân viên (1 trưởng phòng + 2 nhân viên)
+    📧 Email: khoa.dang@quantracxanh.vn
+    📱 Chức năng: Quản trị hệ thống, phát triển phần mềm
+
+9️⃣  PHÒNG QA/QC (QAQC)
+    👤 Trưởng phòng: Bùi Thị Thảo
+    👥 Số lượng: 2 nhân viên (1 trưởng phòng + 1 nhân viên)
+    📧 Email: thao.bui@quantracxanh.vn
+    📱 Chức năng: Kiểm soát chất lượng, đảm bảo tiêu chuẩn
+
+================================================================================
+📋 DANH SÁCH TRƯỞNG PHÒNG
+================================================================================
+
+1. Nguyễn Thanh Hùng      - Phòng Quan Trắc (QT)           - 15 nhân viên
+2. Nguyễn Trần Minh Toàn  - Phòng Phân Tích Hóa (PTH)     - 5 nhân viên
+3. Trần Thị Hồng Linh     - Phòng Phân Tích Sinh (PTS)    - 5 nhân viên
+4. Lê Văn Nam             - Phòng Hành Chính Nhân Sự      - 5 nhân viên
+5. Phạm Thị Mai           - Phòng Kế Toán Tài Chính       - 4 nhân viên
+6. Hoàng Đức Cường        - Phòng Kinh Doanh              - 6 nhân viên
+7. Vũ Quốc Đạt            - Phòng Kỹ Thuật                - 5 nhân viên
+8. Đặng Minh Khoa         - Phòng IT                      - 3 nhân viên
+9. Bùi Thị Thảo           - Phòng QA/QC                   - 2 nhân viên
+
+================================================================================
+🎯 CÁCH XEM DỮ LIỆU TRONG ODOO
+================================================================================
+
+1️⃣  ĐĂNG NHẬP VÀO HỆ THỐNG:
+    🌐 Truy cập: http://localhost:10019
+    📊 Database: odoo19
+    👤 Username: admin
+    🔑 Password: admin
+
+2️⃣  XEM DANH SÁCH NHÂN VIÊN:
+    📂 Menu: Settings → Users & Companies → Employees
+    ℹ️  Tại đây bạn sẽ thấy 50 nhân viên với đầy đủ thông tin:
+        - Họ tên
+        - Email công ty (domain @quantracxanh.vn)
+        - Số điện thoại
+        - Phòng ban
+        - Chức vụ
+
+3️⃣  XEM CƠ CẤU PHÒNG BAN:
+    📂 Menu: Settings → Users & Companies → Departments
+    ℹ️  Tại đây bạn sẽ thấy:
+        - 9 phòng ban
+        - Trưởng phòng của từng phòng
+        - Số lượng nhân viên trong phòng
+
+4️⃣  XEM SƠ ĐỒ TỔ CHỨC:
+    📂 Menu: Employees → Department Structure
+    ℹ️  Hiển thị cơ cấu tổ chức dạng sơ đồ cây
+
+5️⃣  CHỈNH SỬA THÔNG TIN NHÂN VIÊN:
+    📂 Vào Employees → Chọn nhân viên → Click Edit
+    ℹ️  Bạn có thể thêm:
+        - Ảnh đại diện
+        - Ngày sinh
+        - Giới tính
+        - Tình trạng hôn nhân
+        - Địa chỉ cá nhân
+        - Thông tin liên hệ khẩn cấp
+        - Học vấn
+        - Kinh nghiệm làm việc
+
+================================================================================
+📊 PHÂN BỔ NHÂN VIÊN THEO PHÒNG BAN
+================================================================================
+
+Phòng Quan Trắc (QT)           ███████████████ 15 người (30%)
+Phòng Kinh Doanh (KD)          ██████ 6 người (12%)
+Phòng Phân Tích Hóa (PTH)      █████ 5 người (10%)
+Phòng Phân Tích Sinh (PTS)     █████ 5 người (10%)
+Phòng Hành Chính (HCNS)        █████ 5 người (10%)
+Phòng Kỹ Thuật (KT)            █████ 5 người (10%)
+Phòng Kế Toán (KTTC)           ████ 4 người (8%)
+Phòng IT (IT)                  ███ 3 người (6%)
+Phòng QA/QC (QAQC)             ██ 2 người (4%)
+
+================================================================================
+📝 GHI CHÚ
+================================================================================
+
+✅ Tất cả nhân viên đã được gán email công ty với domain @quantracxanh.vn
+✅ Mỗi nhân viên có số điện thoại di động riêng
+✅ Các trưởng phòng đã được chỉ định làm manager của phòng ban
+✅ Tên nhân viên đều là tên tiếng Việt thực tế
+✅ Chức danh phù hợp với phòng ban (Chuyên viên, Kỹ thuật viên, etc.)
+
+================================================================================
+🔧 CÁC THAO TÁC BỔ SUNG
+================================================================================
+
+📌 Tạo thêm nhân viên mới:
+   Settings → Employees → Create
+
+📌 Tạo thêm phòng ban:
+   Settings → Departments → Create
+
+📌 Di chuyển nhân viên sang phòng khác:
+   Employees → Chọn nhân viên → Edit → Chọn phòng mới
+
+📌 Thay đổi trưởng phòng:
+   Departments → Chọn phòng → Edit → Manager field
+
+📌 Export danh sách nhân viên:
+   Employees → Select All → Action → Export
+
+================================================================================
+✅ HỆ THỐNG ĐÃ SẴN SÀNG SỬ DỤNG!
+================================================================================

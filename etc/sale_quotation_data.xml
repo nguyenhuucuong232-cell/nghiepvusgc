@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 5 Quotations -->
+    <record id="quotation_1" model="sale.order">
+        <field name="partner_id" ref="partner_anphuoc"/>
+        <field name="opportunity_id" ref="opp_1"/>
+        <field name="user_id" ref="user_sale_1"/>
+        <field name="state">draft</field>
+        <field name="amount_total">80000000</field>
+        <field name="order_line" eval="[(0,0,{'name':'Quan trắc khí thải định kỳ','price_unit':50000000}), (0,0,{'name':'Quan trắc nước thải sinh hoạt','price_unit':30000000})]"/>
+    </record>
+    <record id="quotation_2" model="sale.order">
+        <field name="partner_id" ref="partner_hoabinh"/>
+        <field name="opportunity_id" ref="opp_2"/>
+        <field name="user_id" ref="user_sale_2"/>
+        <field name="state">sent</field>
+        <field name="amount_total">50000000</field>
+        <field name="order_line" eval="[(0,0,{'name':'Quan trắc nước thải','price_unit':50000000})]"/>
+    </record>
+    <record id="quotation_3" model="sale.order">
+        <field name="partner_id" ref="partner_thepviet"/>
+        <field name="opportunity_id" ref="opp_3"/>
+        <field name="user_id" ref="user_sale_1"/>
+        <field name="state">to_approve_l2</field>
+        <field name="amount_total">120000000</field>
+        <field name="order_line" eval="[(0,0,{'name':'Đo bụi công nghiệp','price_unit':40000000}), (0,0,{'name':'Đo tiếng ồn','price_unit':40000000}), (0,0,{'name':'Đo rung động','price_unit':40000000})]"/>
+    </record>
+    <record id="quotation_4" model="sale.order">
+        <field name="partner_id" ref="partner_thanhtcong"/>
+        <field name="opportunity_id" ref="opp_4"/>
+        <field name="user_id" ref="user_sale_2"/>
+        <field name="state">approved</field>
+        <field name="amount_total">70000000</field>
+        <field name="order_line" eval="[(0,0,{'name':'Đo tiếng ồn','price_unit':35000000}), (0,0,{'name':'Đo ánh sáng','price_unit':35000000})]"/>
+    </record>
+    <record id="quotation_5" model="sale.order">
+        <field name="partner_id" ref="partner_binhminh"/>
+        <field name="opportunity_id" ref="opp_5"/>
+        <field name="user_id" ref="user_sale_1"/>
+        <field name="state">rejected</field>
+        <field name="amount_total">40000000</field>
+        <field name="order_line" eval="[(0,0,{'name':'Quan trắc khí thải','price_unit':40000000})]"/>
+        <field name="note">Thiếu phí vận chuyển</field>
+    </record>
+</odoo>

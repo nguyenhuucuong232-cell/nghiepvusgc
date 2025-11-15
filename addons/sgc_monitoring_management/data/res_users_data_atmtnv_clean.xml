@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Clean: 25 users for company_id=3 -->
+
+    <!-- IT -->
+    <record id="user_it_manager_atmtnv" model="res.users">
+        <field name="name">Nguyễn Văn Hùng</field>
+        <field name="login">nguyen.van.hung@atmtnv.com</field>
+        <field name="email">nguyen.van.hung@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_erp_manager'), ref('base.group_user')])]"/>
+    </record>
+    <record id="user_it_1_atmtnv" model="res.users">
+        <field name="name">Trần Thị Linh</field>
+        <field name="login">tran.thi.linh@atmtnv.com</field>
+        <field name="email">tran.thi.linh@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_it_2_atmtnv" model="res.users">
+        <field name="name">Lê Văn Khoa</field>
+        <field name="login">le.van.khoa@atmtnv.com</field>
+        <field name="email">le.van.khoa@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_it_3_atmtnv" model="res.users">
+        <field name="name">Phạm Thị Mai</field>
+        <field name="login">pham.thi.mai@atmtnv.com</field>
+        <field name="email">pham.thi.mai@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_it_4_atmtnv" model="res.users">
+        <field name="name">Hoàng Văn Nam</field>
+        <field name="login">hoang.van.nam@atmtnv.com</field>
+        <field name="email">hoang.van.nam@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+
+    <!-- HR -->
+    <record id="user_hr_manager_atmtnv" model="res.users">
+        <field name="name">Đỗ Thị Phương</field>
+        <field name="login">do.thi.phuong@atmtnv.com</field>
+        <field name="email">do.thi.phuong@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('hr.group_hr_manager'), ref('base.group_user')])]"/>
+    </record>
+    <record id="user_hr_1_atmtnv" model="res.users">
+        <field name="name">Vũ Văn Quang</field>
+        <field name="login">vu.van.quang@atmtnv.com</field>
+        <field name="email">vu.van.quang@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_hr_2_atmtnv" model="res.users">
+        <field name="name">Bùi Thị Thu</field>
+        <field name="login">bui.thi.thu@atmtnv.com</field>
+        <field name="email">bui.thi.thu@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_hr_3_atmtnv" model="res.users">
+        <field name="name">Đinh Văn Tài</field>
+        <field name="login">dinh.van.tai@atmtnv.com</field>
+        <field name="email">dinh.van.tai@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_hr_4_atmtnv" model="res.users">
+        <field name="name">Ngô Thị Uyên</field>
+        <field name="login">ngo.thi.uyen@atmtnv.com</field>
+        <field name="email">ngo.thi.uyen@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+
+    <!-- Finance -->
+    <record id="user_finance_manager_atmtnv" model="res.users">
+        <field name="name">Trương Văn Vinh</field>
+        <field name="login">truong.van.vinh@atmtnv.com</field>
+        <field name="email">truong.van.vinh@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_erp_manager'), ref('base.group_user')])]"/>
+    </record>
+    <record id="user_finance_1_atmtnv" model="res.users">
+        <field name="name">Lý Thị Xuân</field>
+        <field name="login">ly.thi.xuan@atmtnv.com</field>
+        <field name="email">ly.thi.xuan@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_finance_2_atmtnv" model="res.users">
+        <field name="name">Tô Văn Yên</field>
+        <field name="login">to.van.yen@atmtnv.com</field>
+        <field name="email">to.van.yen@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_finance_3_atmtnv" model="res.users">
+        <field name="name">Đặng Thị Ánh</field>
+        <field name="login">dang.thi.anh@atmtnv.com</field>
+        <field name="email">dang.thi.anh@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_finance_4_atmtnv" model="res.users">
+        <field name="name">Mai Văn Bình</field>
+        <field name="login">mai.van.binh@atmtnv.com</field>
+        <field name="email">mai.van.binh@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+
+    <!-- Sales -->
+    <record id="user_sales_manager_atmtnv" model="res.users">
+        <field name="name">Vương Thị Châu</field>
+        <field name="login">vuong.thi.chau@atmtnv.com</field>
+        <field name="email">vuong.thi.chau@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_erp_manager'), ref('base.group_user')])]"/>
+    </record>
+    <record id="user_sales_1_atmtnv" model="res.users">
+        <field name="name">Châu Văn Đức</field>
+        <field name="login">chau.van.duc@atmtnv.com</field>
+        <field name="email">chau.van.duc@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_sales_2_atmtnv" model="res.users">
+        <field name="name">Lâm Thị Em</field>
+        <field name="login">lam.thi.em@atmtnv.com</field>
+        <field name="email">lam.thi.em@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_sales_3_atmtnv" model="res.users">
+        <field name="name">Hà Văn Giang</field>
+        <field name="login">ha.van.giang@atmtnv.com</field>
+        <field name="email">ha.van.giang@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_sales_4_atmtnv" model="res.users">
+        <field name="name">Đào Thị Hoa</field>
+        <field name="login">dao.thi.hoa@atmtnv.com</field>
+        <field name="email">dao.thi.hoa@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+
+    <!-- Safety -->
+    <record id="user_safety_manager_atmtnv" model="res.users">
+        <field name="name">Hồ Văn Vinh</field>
+        <field name="login">ho.van.vinh@atmtnv.com</field>
+        <field name="email">ho.van.vinh@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_erp_manager'), ref('base.group_user')])]"/>
+    </record>
+    <record id="user_safety_1_atmtnv" model="res.users">
+        <field name="name">Nguyễn Thị Xuân</field>
+        <field name="login">nguyen.thi.xuan@atmtnv.com</field>
+        <field name="email">nguyen.thi.xuan@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_safety_2_atmtnv" model="res.users">
+        <field name="name">Trần Văn Yên</field>
+        <field name="login">tran.van.yen@atmtnv.com</field>
+        <field name="email">tran.van.yen@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_safety_3_atmtnv" model="res.users">
+        <field name="name">Lê Thị Ánh</field>
+        <field name="login">le.thi.anh@atmtnv.com</field>
+        <field name="email">le.thi.anh@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+    <record id="user_safety_4_atmtnv" model="res.users">
+        <field name="name">Phạm Văn Bình</field>
+        <field name="login">pham.van.binh@atmtnv.com</field>
+        <field name="email">pham.van.binh@atmtnv.com</field>
+        <field name="company_id">3</field>
+        <field name="company_ids" eval="[(6, 0, [3])]"/>
+        <field name="group_ids" eval="[(6,0,[ref('base.group_user')])]"/>
+    </record>
+
+</odoo>

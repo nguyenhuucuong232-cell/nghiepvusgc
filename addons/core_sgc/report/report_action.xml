@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Paper Format -->
+        <record id="paperformat_bg_qtmt" model="report.paperformat">
+            <field name="name">Format BG MAU QTMT</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">40</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">10</field>
+            <field name="margin_right">10</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">35</field>
+            <field name="disable_shrinking" eval="True"/>
+            <field name="dpi">96</field>
+        </record>
+
+        <!-- Paper Format -->
+        <record id="paperformat_bg_mtld" model="report.paperformat">
+            <field name="name">Format BG MAU QTLD</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">45</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">10</field>
+            <field name="margin_right">10</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">40</field>
+            <field name="disable_shrinking" eval="True"/>
+            <field name="dpi">96</field>
+        </record>
+
+        <!-- QWeb Reports -->
+        <record id="report_bg_mau_atmt" model="ir.actions.report">
+            <field name="name">Báo giá mẫu QT QTMT</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">biz_client_hsevn.report_bg_mau_atmt_view</field>
+            <field name="report_file">biz_client_hsevn.report_bg_mau_atmt_view</field>
+            <field name="print_report_name">object.name</field>
+            <!-- <field name="binding_model_id" ref="sale.model_sale_order"/> -->
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_bg_qtmt"/>
+        </record>
+
+        <record id="report_bg_mau_mtld" model="ir.actions.report">
+            <field name="name">Báo giá mẫu QT MTLD</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">biz_client_hsevn.report_bg_mau_mtld_view</field>
+            <field name="report_file">biz_client_hsevn.report_bg_mau_mtld_view</field>
+            <field name="print_report_name">'BG MAU MTLD'</field>
+            <!-- <field name="binding_model_id" ref="sale.model_sale_order"/> -->
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_bg_mtld"/>
+        </record>
+
+        <record id="sale_pdf_quote_builder.action_report_saleorder_raw" model="ir.actions.report">
+            <field name="name">Quotation / Order</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">biz_client_hsevn.report_bg_mau_atmt_view</field>
+            <field name="report_file">biz_client_hsevn.report_bg_mau_atmt_view</field>
+            <field name="print_report_name">(object.state in ('draft', 'sent') and 'Quotation - %s' % (object.name)) or 'Order - %s' % (object.name)</field>
+<!--            <field name="binding_model_id" ref="model_sale_order"/>-->
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_bg_qtmt"/>
+        </record>
+    </data>
+</odoo>

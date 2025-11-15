@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tạo công ty SGC mới (thay thế công ty mặc định) -->
+    <record id="company_sgc_main" model="res.company">
+        <field name="name">Công Ty Cổ Phần Dịch Vụ Công Nghệ Sài Gòn</field>
+        <field name="company_registry">0312345678</field>
+        <field name="vat">0312345678</field>
+        <field name="email">info@hsevn.com.vn</field>
+        <field name="phone">0986709307</field>
+        <field name="website">https://hsevn.com.vn/</field>
+        <field name="street">412 Nguyễn Thị Minh Khai</field>
+        <field name="street2">Tầng 14, Tòa nhà HM Town, P.5, Quận 3</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="zip">700000</field>
+    </record>
+
+    <!-- Partner cho công ty SGC -->
+    <record id="partner_sgc_main" model="res.partner">
+        <field name="name">Công Ty Cổ Phần Dịch Vụ Công Nghệ Sài Gòn</field>
+        <field name="company_id" ref="company_sgc_main"/>
+        <field name="email">info@hsevn.com.vn</field>
+        <field name="phone">0986709307</field>
+        <field name="website">https://hsevn.com.vn/</field>
+        <field name="street">412 Nguyễn Thị Minh Khai</field>
+        <field name="street2">Tầng 14, Tòa nhà HM Town, P.5, Quận 3</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="zip">700000</field>
+        <field name="is_company">True</field>
+    </record>
+
+    <!-- Tạo công ty thứ hai: Nam Việt -->
+    <record id="company_nv" model="res.company">
+        <field name="name">CÔNG TY CP AN TOÀN-SỨC KHỎE-MÔI TRƯỜNG NAM VIỆT</field>
+        <field name="company_registry">0311234567</field>
+        <field name="vat">0311234567</field>
+        <field name="email">contact@moitruongnamviet.vn</field>
+        <field name="phone">0982097050</field>
+        <field name="website">https://quantracmoitruong.com.vn/</field>
+        <field name="street">128 Nguyễn Thị Xinh</field>
+        <field name="street2">P.Thới An</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="zip">700000</field>
+    </record>
+
+    <!-- Partner cho công ty NV -->
+    <record id="partner_nv" model="res.partner">
+        <field name="name">CÔNG TY CP AN TOÀN-SỨC KHỎE-MÔI TRƯỜNG NAM VIỆT</field>
+        <field name="company_id" ref="company_nv"/>
+        <field name="email">contact@moitruongnamviet.vn</field>
+        <field name="phone">0982097050</field>
+        <field name="website">https://quantracmoitruong.com.vn/</field>
+        <field name="street">128 Nguyễn Thị Xinh</field>
+        <field name="street2">P.Thới An</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="zip">700000</field>
+        <field name="is_company">True</field>
+    </record>
+
+    <!-- Địa chỉ VPĐD SGC -->
+    <record id="partner_sgc_branch" model="res.partner">
+        <field name="name">VPĐD Công Ty Cổ Phần Dịch Vụ Công Nghệ Sài Gòn</field>
+        <field name="parent_id" ref="base.main_partner"/>
+        <field name="type">other</field>
+        <field name="street">65/17 Đường Nguyễn Thị Xinh</field>
+        <field name="street2">P.Thới An, Quận 12</field>
+        <field name="city">TP. Hồ Chí Minh</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">02812345678</field>
+        <field name="email">vpdd@hsevn.com.vn</field>
+    </record>
+
+    <!-- Địa chỉ VP Hà Nội SGC -->
+    <record id="partner_sgc_hanoi" model="res.partner">
+        <field name="name">VP Hà Nội Công Ty Cổ Phần Dịch Vụ Công Nghệ Sài Gòn</field>
+        <field name="parent_id" ref="base.main_partner"/>
+        <field name="type">other</field>
+        <field name="street">08-DG2, 125 phố Đại Linh</field>
+        <field name="street2">P. Trung Văn, Nam Từ Liêm</field>
+        <field name="city">Hà Nội</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="phone">02412345678</field>
+        <field name="email">hanoi@hsevn.com.vn</field>
+    </record>
+
+</odoo>

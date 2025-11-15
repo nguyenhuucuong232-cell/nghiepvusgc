@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="biz_client_hsevn.TaxTotalsField" owl="1">
+        <table t-if="totals" class="oe_right">
+            <tbody>
+                <t t-foreach="totals.subtotals" t-as="subtotal" t-key="subtotal['name']">
+                    <tr>
+                        <td class="o_td_label">
+                            <label t-if="totals.amount_untaxed" class="o_form_label o_tax_total_label">Total not reduced</label>
+                            <label t-if="!totals.amount_untaxed" class="o_form_label o_tax_total_label" t-esc="subtotal['name']"/>
+                        </td>
+
+                        <td style="min-width:90px">
+                            <span t-att-name="subtotal['name']" style="white-space: nowrap; font-weight: bold;" t-out="subtotal['formatted_amount']"/>
+                        </td>
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+    </t>
+    <t t-inherit="account.TaxTotalsField" t-inherit-mode="extension" owl="1">
+        <xpath expr="//tbody/t/tr[1]" position="replace">
+            
+        </xpath>
+    </t>
+
+</templates>

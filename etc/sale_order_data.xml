@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 3 Sales Orders confirmed -->
+    <record id="order_1" model="sale.order">
+        <field name="partner_id" ref="partner_thepviet"/>
+        <field name="opportunity_id" ref="opp_3"/>
+        <field name="user_id" ref="user_sale_1"/>
+        <field name="state">sale</field>
+        <field name="amount_total">120000000</field>
+    </record>
+    <record id="order_2" model="sale.order">
+        <field name="partner_id" ref="partner_thanhtcong"/>
+        <field name="opportunity_id" ref="opp_4"/>
+        <field name="user_id" ref="user_sale_2"/>
+        <field name="state">sale</field>
+        <field name="amount_total">70000000</field>
+    </record>
+    <record id="order_3" model="sale.order">
+        <field name="partner_id" ref="partner_hoabinh"/>
+        <field name="opportunity_id" ref="opp_2"/>
+        <field name="user_id" ref="user_sale_2"/>
+        <field name="state">sale</field>
+        <field name="amount_total">50000000</field>
+    </record>
+</odoo>

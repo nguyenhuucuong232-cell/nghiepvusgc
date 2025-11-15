@@ -1,0 +1,410 @@
+================================================================================
+🔐 HƯỚNG DẪN PHÂN QUYỀN HỆ THỐNG ODOO 19
+================================================================================
+
+📅 Ngày: November 8, 2025
+🗄️  Database: odoo19
+🌐 URL: http://localhost:10019
+
+================================================================================
+✅ ĐÃ HOÀN THÀNH TỰ ĐỘNG
+================================================================================
+
+1️⃣  ✅ Đã tạo 17 nhóm quyền (Access Groups):
+    - Khối Kinh doanh: TPKD, Trưởng đội KD, NVKD, Marketing
+    - Khối Vận hành: TP Kỹ thuật, NV Kỹ thuật, TP Thí nghiệm, NV Thí nghiệm, Tư vấn, PM
+    - Khối Mua hàng: TP Mua hàng, NV Mua hàng, NV Kho
+    - Khối Tài chính: Kế toán trưởng, NV Kế toán
+    - Khối Hỗ trợ: NV Pháp lý, NV Nhân sự
+
+2️⃣  ✅ Đã gán quyền cơ bản cho các nhóm (implied permissions)
+
+3️⃣  ✅ Đã tạo 50 tài khoản users cho 50 nhân viên
+    - Email đăng nhập: work_email của nhân viên
+    - Password mặc định: admin123
+
+================================================================================
+⚠️  CẦN THỰC HIỆN THỦ CÔNG
+================================================================================
+
+Do hạn chế của XML-RPC API, bạn cần phân quyền thủ công qua giao diện web.
+
+================================================================================
+📋 BƯỚC 1: XEM DANH SÁCH USERS ĐÃ TẠO
+================================================================================
+
+1. Đăng nhập vào Odoo:
+   🌐 URL: http://localhost:10019
+   👤 Username: admin
+   🔑 Password: admin
+
+2. Vào menu: Settings → Users & Companies → Users
+
+3. Bạn sẽ thấy 50 users đã được tạo tự động với:
+   - Tên: Tên nhân viên
+   - Login: Email công ty (@quantracxanh.vn)
+   - Password: admin123 (tất cả users)
+
+================================================================================
+📋 BƯỚC 2: PHÂN QUYỀN THEO PHÒNG BAN
+================================================================================
+
+Đối với MỖI USER, thực hiện:
+
+1. Click vào tên user để mở form chi tiết
+
+2. Tab "Access Rights" → Tìm section tương ứng:
+
+================================================================================
+🏢 CẤP 1: BAN GIÁM ĐỐC (BGD)
+================================================================================
+
+🎯 Áp dụng cho:
+- Giám đốc
+- Phó giám đốc
+- Trưởng phòng IT (quyền cao)
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Administration                              │
+│   ☑ Settings                                │
+│                                             │
+│ Sales                                       │
+│   ☑ Administrator                           │
+│                                             │
+│ CRM                                         │
+│   ☑ User                                    │
+│                                             │
+│ Project                                     │
+│   ☑ Administrator                           │
+│                                             │
+│ Purchase                                    │
+│   ☑ Purchase Manager                        │
+│                                             │
+│ Inventory                                   │
+│   ☑ Administrator                           │
+│                                             │
+│ Invoicing / Accounting                      │
+│   ☑ Accountant                              │
+│                                             │
+│ Human Resources                             │
+│   ☑ Officer                                 │
+└─────────────────────────────────────────────┘
+
+================================================================================
+💼 CẤP 2: TRƯỞNG PHÒNG KINH DOANH (TPKD)
+================================================================================
+
+🎯 Áp dụng cho:
+- Hoàng Đức Cường (Trưởng phòng Kinh doanh)
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Sales                                       │
+│   ☑ Administrator                           │
+│                                             │
+│ CRM                                         │
+│   ☑ User                                    │
+│                                             │
+│ Project                                     │
+│   ☑ User                                    │
+│                                             │
+│ Invoicing / Accounting                      │
+│   ☑ Billing (Invoicing Only)               │
+└─────────────────────────────────────────────┘
+
+🔧 CÀI ĐẶT BỔ SUNG:
+- Employee: ☑ (để xem được HR module)
+
+================================================================================
+💼 CẤP 3: TRƯỞNG ĐỘI KINH DOANH
+================================================================================
+
+🎯 Áp dụng cho:
+- Các trưởng đội (nếu có)
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Sales                                       │
+│   ☑ User: Own Documents Only                │
+│   ☑ See all Leads/Opportunities (if CRM)   │
+│                                             │
+│ CRM                                         │
+│   ☑ User                                    │
+│                                             │
+│ Project                                     │
+│   ☑ User                                    │
+└─────────────────────────────────────────────┘
+
+================================================================================
+💼 CẤP 4: NHÂN VIÊN KINH DOANH (NVKD)
+================================================================================
+
+🎯 Áp dụng cho:
+- Tất cả nhân viên Phòng Kinh doanh
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Sales                                       │
+│   ☑ User: Own Documents Only                │
+│                                             │
+│ CRM                                         │
+│   ☑ User                                    │
+└─────────────────────────────────────────────┘
+
+📌 Lưu ý: NVKD chỉ xem được Lead/Opportunity của MÌNH
+
+================================================================================
+🔧 CẤP 5: TRƯỞNG PHÒNG KỸ THUẬT / THÍ NGHIỆM
+================================================================================
+
+🎯 Áp dụng cho:
+- Nguyễn Thanh Hùng (TP Quan Trắc - QT)
+- Nguyễn Trần Minh Toàn (TP Phân Tích Hóa - PTH)
+- Trần Thị Hồng Linh (TP Phân Tích Sinh - PTS)
+- Vũ Quốc Đạt (TP Kỹ thuật)
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Project                                     │
+│   ☑ Administrator                           │
+│                                             │
+│ Timesheets                                  │
+│   ☑ Officer                                 │
+│                                             │
+│ Purchase (nếu cần mua thiết bị)            │
+│   ☑ User                                    │
+└─────────────────────────────────────────────┘
+
+================================================================================
+🔧 CẤP 6: NHÂN VIÊN KỸ THUẬT / THÍ NGHIỆM
+================================================================================
+
+🎯 Áp dụng cho:
+- Tất cả nhân viên phòng: QT, PTH, PTS, Kỹ thuật
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Project                                     │
+│   ☑ User                                    │
+│                                             │
+│ Timesheets                                  │
+│   ☑ User: Own Timesheets only               │
+└─────────────────────────────────────────────┘
+
+📌 Lưu ý: NV chỉ xem được Task được ASSIGN cho mình
+
+================================================================================
+📦 CẤP 7: TRƯỞNG PHÒNG MUA HÀNG
+================================================================================
+
+🎯 Áp dụng cho:
+- Trưởng phòng Mua hàng (nếu có)
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Purchase                                    │
+│   ☑ Purchase Manager                        │
+│                                             │
+│ Inventory                                   │
+│   ☑ Administrator                           │
+│                                             │
+│ Invoicing / Accounting                      │
+│   ☑ Billing                                 │
+└─────────────────────────────────────────────┘
+
+================================================================================
+📦 CẤP 8: NHÂN VIÊN MUA HÀNG / KHO
+================================================================================
+
+🎯 Áp dụng cho:
+- Nhân viên Mua hàng
+- Nhân viên Kho
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Purchase                                    │
+│   ☑ User                                    │
+│                                             │
+│ Inventory                                   │
+│   ☑ User                                    │
+└─────────────────────────────────────────────┘
+
+================================================================================
+💰 CẤP 9: KẾ TOÁN TRƯỞNG
+================================================================================
+
+🎯 Áp dụng cho:
+- Phạm Thị Mai (TP Kế toán)
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Invoicing / Accounting                      │
+│   ☑ Accountant                              │
+│                                             │
+│ Purchase                                    │
+│   ☑ User (để xem đơn mua hàng)             │
+│                                             │
+│ Sales                                       │
+│   ☑ User (để xem đơn bán hàng)             │
+└─────────────────────────────────────────────┘
+
+================================================================================
+💰 CẤP 10: NHÂN VIÊN KẾ TOÁN
+================================================================================
+
+🎯 Áp dụng cho:
+- Các nhân viên phòng Kế toán
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Invoicing / Accounting                      │
+│   ☑ Billing                                 │
+└─────────────────────────────────────────────┘
+
+================================================================================
+🤝 CẤP 11: NHÂN SỰ (HR)
+================================================================================
+
+🎯 Áp dụng cho:
+- Lê Văn Nam (TP Hành chính Nhân sự)
+- Nhân viên HCNS
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Human Resources                             │
+│   ☑ Officer                                 │
+│                                             │
+│ Timesheets                                  │
+│   ☑ Officer (xem timesheet tất cả NV)      │
+└─────────────────────────────────────────────┘
+
+================================================================================
+🤝 CẤP 12: PHÁP LÝ
+================================================================================
+
+🎯 Áp dụng cho:
+- Nhân viên Pháp lý
+
+✅ Các quyền cần GÁN:
+┌─────────────────────────────────────────────┐
+│ Sales (để xem hợp đồng)                     │
+│   ☑ User: Own Documents Only                │
+│                                             │
+│ CRM (để xem cơ hội)                         │
+│   ☑ User                                    │
+└─────────────────────────────────────────────┘
+
+================================================================================
+🔧 BƯỚC 3: CÀI ĐẶT BỔ SUNG
+================================================================================
+
+Sau khi gán quyền cho TẤT CẢ users, thực hiện:
+
+1️⃣  Kiểm tra lại access rights:
+    Settings → Users & Companies → Users
+    → Filter: Employee → Xem lại quyền của từng người
+
+2️⃣  Test đăng nhập:
+    - Mở trình duyệt ẩn danh (Incognito)
+    - Đăng nhập bằng 1 tài khoản nhân viên
+    - Kiểm tra xem menu nào hiện ra
+    - Thử tạo/sửa/xóa dữ liệu
+
+3️⃣  Tạo Record Rules (nếu cần):
+    Settings → Technical → Security → Record Rules
+    
+    Ví dụ:
+    - NVKD chỉ xem Lead của mình: [('user_id', '=', user.id)]
+    - NV chỉ xem Task của mình: [('user_ids', 'in', [user.id])]
+
+================================================================================
+📊 BẢNG PHÂN QUYỀN TỔNG HỢP
+================================================================================
+
+┌────────────────────┬──────┬─────┬────┬──────┬──────┬────┬───┬────┐
+│ Nhóm               │Sales │ CRM │Proj│Purch │Stock │Acct│ HR │TS  │
+├────────────────────┼──────┼─────┼────┼──────┼──────┼────┼───┼────┤
+│ BGD                │ ADM  │ USR │ADM │ MGR  │ ADM  │ACC │OFC│ -  │
+│ TPKD               │ ADM  │ USR │USR │  -   │  -   │BIL │ - │ -  │
+│ Trưởng đội KD      │ USR+ │ USR │USR │  -   │  -   │ -  │ - │ -  │
+│ NVKD               │ OWN  │ USR │ -  │  -   │  -   │ -  │ - │ -  │
+│ TP Kỹ thuật/PTN    │  -   │  -  │ADM │ USR  │  -   │ -  │ - │OFC │
+│ NV Kỹ thuật/PTN    │  -   │  -  │USR │  -   │  -   │ -  │ - │OWN │
+│ TP Mua hàng        │  -   │  -  │ -  │ MGR  │ ADM  │BIL │ - │ -  │
+│ NV Mua hàng        │  -   │  -  │ -  │ USR  │ USR  │ -  │ - │ -  │
+│ Kế toán trưởng     │ USR  │  -  │ -  │ USR  │  -   │ACC │ - │ -  │
+│ NV Kế toán         │  -   │  -  │ -  │  -   │  -   │BIL │ - │ -  │
+│ HR                 │  -   │  -  │ -  │  -   │  -   │ -  │OFC│OFC │
+│ Pháp lý            │ OWN  │ USR │ -  │  -   │  -   │ -  │ - │ -  │
+└────────────────────┴──────┴─────┴────┴──────┴──────┴────┴───┴────┘
+
+Chú thích:
+- ADM: Administrator
+- MGR: Manager
+- USR: User (all documents)
+- USR+: User + See all
+- OWN: Own documents only
+- BIL: Billing
+- ACC: Accountant
+- OFC: Officer
+- TS: Timesheets
+
+================================================================================
+🎯 DANH SÁCH NHÂN VIÊN THEO PHÒNG BAN
+================================================================================
+
+PHÒNG QUAN TRẮC (QT) - 15 người:
+  TP: Nguyễn Thanh Hùng (hung.nguyen@quantracxanh.vn)
+  NV: 14 nhân viên khác
+
+PHÒNG PHÂN TÍCH HÓA (PTH) - 5 người:
+  TP: Nguyễn Trần Minh Toàn (toan.nguyen@quantracxanh.vn)
+  NV: 4 nhân viên khác
+
+PHÒNG PHÂN TÍCH SINH (PTS) - 5 người:
+  TP: Trần Thị Hồng Linh (linh.tran@quantracxanh.vn)
+  NV: 4 nhân viên khác
+
+PHÒNG KINH DOANH (KD) - 6 người:
+  TP: Hoàng Đức Cường (cuong.hoang@quantracxanh.vn)
+  NV: 5 nhân viên khác
+
+PHÒNG KỸ THUẬT (KT) - 5 người:
+  TP: Vũ Quốc Đạt (dat.vu@quantracxanh.vn)
+  NV: 4 nhân viên khác
+
+PHÒNG HCNS - 5 người:
+  TP: Lê Văn Nam (nam.le@quantracxanh.vn)
+  NV: 4 nhân viên khác
+
+PHÒNG KẾ TOÁN (KTTC) - 4 người:
+  TP: Phạm Thị Mai (mai.pham@quantracxanh.vn)
+  NV: 3 nhân viên khác
+
+PHÒNG IT - 3 người:
+  TP: Đặng Minh Khoa (khoa.dang@quantracxanh.vn)
+  NV: 2 nhân viên khác
+
+PHÒNG QA/QC - 2 người:
+  TP: Bùi Thị Thảo (thao.bui@quantracxanh.vn)
+  NV: 1 nhân viên khác
+
+================================================================================
+✅ HOÀN TẤT!
+================================================================================
+
+📌 Tóm tắt:
+   ✅ 17 nhóm quyền đã được tạo
+   ✅ 50 users đã được tạo với password: admin123
+   ⚠️  Cần phân quyền thủ công qua giao diện web
+
+📂 Để xem danh sách users:
+   Settings → Users & Companies → Users
+
+🔐 Đổi password users:
+   Chọn user → Tab "Settings" → New Password
+
+📧 Liên hệ nếu cần hỗ trợ thêm!
+
+================================================================================

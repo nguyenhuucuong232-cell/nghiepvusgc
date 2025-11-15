@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Users with roles and departments -->
+    <record id="user_admin" model="res.users">
+        <field name="name">Admin</field>
+        <field name="login">admin@sgc.com</field>
+        <field name="email">admin@sgc.com</field>
+        <field name="department_id" ref="dep_it"/>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+    <record id="user_sale_1" model="res.users">
+        <field name="name">Sale User 1</field>
+        <field name="login">sale1@sgc.com</field>
+        <field name="email">sale1@sgc.com</field>
+        <field name="department_id" ref="dep_sales_1"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+    <record id="user_sale_2" model="res.users">
+        <field name="name">Sale User 2</field>
+        <field name="login">sale2@sgc.com</field>
+        <field name="email">sale2@sgc.com</field>
+        <field name="department_id" ref="dep_sales_2"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+    <record id="user_team_leader_1" model="res.users">
+        <field name="name">Team Leader 1</field>
+        <field name="login">leader1@sgc.com</field>
+        <field name="email">leader1@sgc.com</field>
+        <field name="department_id" ref="dep_sales_1"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/>
+    </record>
+    <record id="user_team_leader_2" model="res.users">
+        <field name="name">Team Leader 2</field>
+        <field name="login">leader2@sgc.com</field>
+        <field name="email">leader2@sgc.com</field>
+        <field name="department_id" ref="dep_sales_2"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/>
+    </record>
+    <record id="user_manager_1" model="res.users">
+        <field name="name">Manager 1</field>
+        <field name="login">manager1@sgc.com</field>
+        <field name="email">manager1@sgc.com</field>
+        <field name="department_id" ref="dep_sales_1"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/>
+    </record>
+    <record id="user_manager_2" model="res.users">
+        <field name="name">Manager 2</field>
+        <field name="login">manager2@sgc.com</field>
+        <field name="email">manager2@sgc.com</field>
+        <field name="department_id" ref="dep_sales_2"/>
+        <field name="groups_id" eval="[(6, 0, [ref('sales_team.group_sale_manager')])]"/>
+    </record>
+    <record id="user_lab_1" model="res.users">
+        <field name="name">Lab User 1</field>
+        <field name="login">lab1@sgc.com</field>
+        <field name="email">lab1@sgc.com</field>
+        <field name="department_id" ref="dep_lab_1"/>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+    <record id="user_lab_2" model="res.users">
+        <field name="name">Lab User 2</field>
+        <field name="login">lab2@sgc.com</field>
+        <field name="email">lab2@sgc.com</field>
+        <field name="department_id" ref="dep_lab_2"/>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+    <record id="user_accountant_1" model="res.users">
+        <field name="name">Accountant 1</field>
+        <field name="login">accountant1@sgc.com</field>
+        <field name="email">accountant1@sgc.com</field>
+        <field name="department_id" ref="dep_accounting"/>
+        <field name="groups_id" eval="[(6, 0, [ref('account.group_account_user')])]"/>
+    </record>
+    <record id="user_cskh_1" model="res.users">
+        <field name="name">CSKH 1</field>
+        <field name="login">cskh1@sgc.com</field>
+        <field name="email">cskh1@sgc.com</field>
+        <field name="department_id" ref="dep_cskh"/>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+    <record id="user_it" model="res.users">
+        <field name="name">IT User</field>
+        <field name="login">it@sgc.com</field>
+        <field name="email">it@sgc.com</field>
+        <field name="department_id" ref="dep_it"/>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+    <record id="user_guest" model="res.users">
+        <field name="name">Guest</field>
+        <field name="login">guest@sgc.com</field>
+        <field name="email">guest@sgc.com</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_public')])]"/>
+    </record>
+</odoo>

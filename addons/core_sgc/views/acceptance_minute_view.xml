@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Handover document minutes -->
+    <record id="acceptance_minute_view_tree" model="ir.ui.view">
+        <field name="name">acceptance.minute.tree</field>
+        <field name="model">acceptance.minute</field>
+        <field name="arch" type="xml">
+            <tree string="Acceptance minutes" create="0">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="company_id"/>
+                <field name="date_create"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="acceptance_minute_view_form" model="ir.ui.view">
+        <field name="name">acceptance.minute.form</field>
+        <field name="model">acceptance.minute</field>
+        <field name="arch" type="xml">
+            <form string="Acceptance minutes" create="0">
+                <header>
+                    <button name="action_acceptance" string="Acceptance" type="object" class="btn-primary" invisible="state not in ('new')"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state == 'completed'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group string="A side">
+                            <field name="partner_id" readonly="state in ('completed','cancel')" options="{'no_quick_create': True, 'no_create_edit': True}"/>
+                            <field name="partner_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="a_headquarter" readonly="state in ('completed','cancel')"/>
+                            <field name="a_phone" readonly="state in ('completed','cancel')"/>
+                            <field name="a_vat" readonly="state in ('completed','cancel')"/>
+                            <field name="a_fax" readonly="state in ('completed','cancel')"/>
+                            <field name="a_represent_id" domain="[('id','in',partner_ids)]" readonly="state in ('completed','cancel')" options="{'no_quick_create': True, 'no_create_edit': True}"/>
+                            <field name="a_function" readonly="state in ('completed','cancel')"/>
+                            <field name="according_to_power_of_attorney_no_a"/>
+                            <field name="show_power_attorney_no_a"/>
+                        </group>
+                        <group>
+                            <field name="name" readonly="state in ('completed','cancel')"/>
+                            <field name="date_create" readonly="state not in ('new','completed','cancel')"/>
+                            <field name="title" readonly="state in ('completed','cancel')"/>
+                            <field name="signed_contract_id" readonly="state in ('completed','cancel')" options="{'no_create': True}"/>
+                            <field name="contract_signing_date" readonly="0"/>
+                            <field name="domain_order_by_partner" invisible="1"/>
+                            <field name="handover_minutes_id" readonly="state in ('completed','cancel')"/>
+                            <field name="date_handover_minute" readonly="0"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="B side">
+                            <field name="company_id" readonly="state in ('completed','cancel')"/>
+                            <field name="b_headquarter" readonly="state in ('completed','cancel')"/>
+                            <field name="b_phone" readonly="state in ('completed','cancel')"/>
+                            <field name="b_vat" readonly="state in ('completed','cancel')"/>
+                            <field name="b_fax" readonly="state in ('completed','cancel')"/>
+                            <field name="b_represent_id" readonly="state in ('completed','cancel')"/>
+                            <field name="b_function" readonly="state in ('completed','cancel')"/>
+                            <field name="partner_bank_id" readonly="state in ('completed','cancel')"/>
+                            <field name="partner_bank_branch" readonly="state in ('completed','cancel')"/>
+                            <field name="according_to_power_of_attorney_no"/>
+                            <field name="show_power_attorney_no"/>
+                        </group>
+                        <group>
+                            <p colspan="2" class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Conduct acceptance minutes</p>
+                            <div colspan="2">
+                                <field name="conduct_acceptance" nolabel="1" colspan="2" readonly="state in ('completed','cancel')"/>
+                            </div>
+
+                        </group>
+                    </group>
+                    <group>
+                        <field name="has_attachment"/>
+                        <p colspan="2" class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Content acceptance minutes</p>
+                        <div colspan="2">
+                            <field name="content" nolabel="1" colspan="2" widget="html" readonly="state in ('completed','cancel')"/>
+                        </div>
+                    </group>
+                    <notebook>
+                        <page string="Attachments">
+                            <field name="acceptance_minute_detail_ids"  widget="section_and_note_one2many">
+                                <tree editable="bottom">
+                                    <field name="display_type" force_save="1" column_invisible="1"/>
+                                    <field name="stt"/>
+                                    <field name="service_id"/>
+                                    <field name="product_id"/>
+                                    <field name="name"/>
+                                    <field name="product_uom_qty"/>
+                                    <field name="frequency" readonly="0"/>
+                                    <field name="frequency_remain"/>
+                                    <field name="product_uom_id"/>
+                                    <field name="tax_id" widget="many2many_tags"/>
+                                    <field name="price_tax" column_invisible="1"/>
+                                    <field name="price_unit"/>
+                                    <field name="price_subtotal"/>
+                                    <field name="note"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="stt"/>
+                                            <field name="service_id"/>
+                                            <field name="product_id"/>
+                                            <field name="name"/>
+                                            <field name="product_uom_qty"/>
+                                        </group>
+                                        <group>
+                                            <field name="frequency"/>
+                                            <field name="product_uom_id"/>
+                                            <field name="price_unit"/>
+                                            <field name="price_subtotal"/>
+                                            <field name="note"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="acceptance_minute_action" model="ir.actions.act_window">
+        <field name="name">Acceptance minute</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">acceptance.minute</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="view_acceptance_minute_search" model="ir.ui.view">
+        <field name="name">view.acceptance.minute.search</field>
+        <field name="model">acceptance.minute</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id_customer_code"/>
+                <field name="a_represent_id_customer_code"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

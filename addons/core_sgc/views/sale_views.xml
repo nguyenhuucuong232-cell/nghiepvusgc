@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_view_order_form_hse" model="ir.ui.view">
+        <field name="name">sale.order.hse.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <button name="action_draft" position="after">
+                <button name="print_report_atmt" type="object" string="In báo giá" invisible="state not in ['approved','sent', 'sale']"/>
+                <!--                    <button name="print_report_mtld" type="object" string="In BG MTLĐ" invisible="state not in ['approved','sent', 'sale', 'old_order']"/>-->
+            </button>
+            <xpath expr="/form/header/button[@name='action_draft']" position="after">
+                <button name="create_contract" string="Create Contract" type="object" invisible="state not in ['sale', 'approved','sent']"/>
+            </xpath>
+            <field name="partner_id" position="replace">
+                <field name="partner_sale_ids" widget="many2many_tags" invisible="1"/>
+                <field name="partner_id" widget="res_partner_many2one" context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}"
+                       options="{'always_reload': True,'no_quick_create': True, 'no_create_edit': True}"/>
+            </field>
+            <field name="partner_invoice_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <!--                <field name="partner_invoice_id" domain="[('id','in',partner_sale_ids)]" groups="account.group_delivery_invoice_address" context="{'default_type':'invoice'}"-->
+                <!--                       options="{'always_reload': True,'no_quick_create': True, 'no_create_edit': True}"/>-->
+            </field>
+            <field name="partner_shipping_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <!--                <field name="partner_shipping_id" domain="[('id','in',partner_sale_ids)]" groups="account.group_delivery_invoice_address" context="{'default_type':'delivery'}"-->
+                <!--                       options="{'always_reload': True,'no_quick_create': True, 'no_create_edit': True}"/>-->
+            </field>
+            <field name="partner_id" position="after">
+                <field name="contact_id" domain="[('id','in',partner_sale_ids)]" options="{'no_quick_create': True, 'no_create_edit': True}" readonly="state in ['sent', 'sale']"/>
+            </field>
+            <field name="tax_totals" position="replace">
+                <!-- <div class="o_row" colspan="2">
+                    <field name="tax_totals" widget="account-tax-totals-field-custom" nolabel="1" colspan="2" readonly="1"/>
+                </div> -->
+                <div colspan="2" class="o_row">
+                    <label for="amount_before_discount"/>
+                    <field name="amount_before_discount" nolabel="1" style="width:105px !important"/>
+                </div>
+                <div colspan="2" class="o_row">
+                    <label for="customer_discount"/>
+                    <field name="customer_discount" widget="monetary" nolabel="1" style="width:105px !important"/>
+                </div>
+                <div colspan="2" class="o_row">
+                    <label for="amount_untaxed"/>
+                    <field name="amount_untaxed" nolabel="1" style="width:105px !important"/>
+                </div>
+<!--                <div colspan="2" class="o_row">-->
+<!--                    <label for="price_after_discount"/>-->
+<!--                    <field name="price_after_discount" widget="monetary" nolabel="1" style="width:105px !important"/>-->
+<!--                </div>-->
+                <div colspan="2" class="o_row">
+                    <label for="amount_tax"/>
+                    <field name="amount_tax" nolabel="1" style="width:105px !important"/>
+                </div>
+                <div colspan="2" class="o_row">
+                    <label for="amount_total"/>
+                    <field name="amount_total" nolabel="1" style="width:105px !important"/>
+                </div>
+            </field>
+
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="have_frequency" invisible="1"/>
+            </xpath>
+
+
+            <xpath expr="//field[@name='order_line']//tree//field[@name='product_id']" position="before">
+                <field name="stt"/>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']//tree//field[@name='product_uom_qty']" position="after">
+                <field name="frequency" invisible="not parent.have_frequency"/>
+            </xpath>
+            <xpath expr="//field[@name='sale_order_template_id']" position="after">
+                <field name="quote_content" readonly="state in ['sent', 'sale']"/>
+                <field name="team_ids_domain" invisible="1"/>
+            </xpath>
+            <button name="action_draft" position="after">
+                <button name="action_recommend_payment" string="Recommend payment" type="object" invisible="state != 'sale'"/>
+                <!--        		<button name="print_report_atmt" type="object" string="QT QTMT" invisible="approva_state in ['approved','sent', 'sale']"/>-->
+                <!--        		<button name="print_report_atmt" type="object" string="QT MTDL" invisible="approva_state in ['approved','sent', 'sale']"/>-->
+            </button>
+            <xpath expr="//button[@name='action_view_invoice']" position="before">
+                <button type="object" name="action_view_recommend_payment_ids" class="oe_stat_button" icon="fa-paste" invisible="not recommend_payment_count">
+                    <field name="recommend_payment_count" widget="statinfo" string="Recommend"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

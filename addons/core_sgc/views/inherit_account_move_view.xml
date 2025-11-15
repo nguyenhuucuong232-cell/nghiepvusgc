@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="inherit_account_move_view_search" model="ir.ui.view">
+        <field name="name">inherit.account.move.view.search</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="customer_code"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_move_form_inherit_hse_addons" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.hse.addons</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <button name="button_request_cancel" position="after">
+                <button name="action_recommend_payment" string="Recommend payment" type="object" invisible="state != 'posted'"/>
+            </button>
+            <field name="partner_shipping_id" position="after">
+                <field name="sale_order_id"/>
+                <field name="analytic_distribution" widget="analytic_distribution"/>
+            </field>
+            <xpath expr="//field[@name='team_id']" position="before">
+                <field name="team_ids_domain" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object" name="action_view_recommend_payment_ids" class="oe_stat_button" icon="fa-paste" invisible="not count_recommend_payment">
+                    <field name="count_recommend_payment" widget="statinfo" string="Recommend"/>
+                </button>
+            </xpath>
+            <field name="quantity" position="after">
+                <field name="frequency" optional="show"/>
+            </field>
+            <field name="tax_totals" position="replace">
+                <field name="tax_totals" invisible="1"/>
+                <!-- <div class="o_row" colspan="2">
+                    <field name="tax_totals" widget="account-tax-totals-field-custom" nolabel="1" colspan="2" readonly="1"/>
+                </div> -->
+                <div colspan="2" class="o_row">
+                    <label for="amount_before_discount"/>
+                    <field name="amount_before_discount" nolabel="1" style="width:105px !important"/>
+                </div>
+                <div colspan="2" class="o_row">
+                    <label for="customer_discount"/>
+                    <field name="customer_discount" widget="monetary" nolabel="1" style="width:105px !important"/>
+                </div>
+                <div colspan="2" class="o_row">
+                    <label for="amount_untaxed"/>
+                    <field name="amount_untaxed" nolabel="1" style="width:105px !important"/>
+                </div>
+<!--                <div colspan="2" class="o_row">-->
+<!--                    <label for="price_after_discount"/>-->
+<!--                    <field name="price_after_discount" widget="monetary" nolabel="1" style="width:105px !important"/>-->
+<!--                </div>-->
+                <div colspan="2" class="o_row">
+                    <label for="amount_tax"/>
+                    <field name="amount_tax" nolabel="1" style="width:105px !important"/>
+                </div>
+                <div colspan="2" class="o_row">
+                    <label for="amount_total"/>
+                    <field name="amount_total" nolabel="1" style="width:105px !important"/>
+                </div>
+            </field>
+        </field>
+    </record>
+</odoo>

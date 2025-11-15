@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Handover document minutes -->
+    <record id="recommend_payment_view_tree" model="ir.ui.view">
+        <field name="name">recommend.payment.tree</field>
+        <field name="model">recommend.payment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="signed_contract_id"/>
+                <field name="handover_minutes_id"/>
+                <field name="acceptance_minute_id"/>
+                <field name="amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="recommend_payment_view_form" model="ir.ui.view">
+        <field name="name">recommend.payment.form</field>
+        <field name="model">recommend.payment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!--                    <button name="action_register_payment" id="account_invoice_payment_btn" type="object" class="oe_highlight" string="Register Payment"/>-->
+                    <button name="action_register_payment" string="Confirm  payment" type="object" class="btn-primary" invisible="state == 'paid'"/>
+                    <button name="action_cancel" string="Cancel" type="object" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_account_payments"
+                                type="object" class="oe_stat_button"
+                                icon="fa-pencil-square-o" invisible="account_payment_count == 0">
+                            <field name="account_payment_count" widget="statinfo" string="Payments"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group string="General infomation">
+                            <field name="name" readonly="state in ['paid','cancel']"/>
+                            <field name="title"/>
+                            <field name="create_date" string="Date founded" readonly="state in ['paid','cancel']"/>
+                            <field name="date_payment" readonly="0"/>
+                            <field name="company_id" readonly="state in ['paid','cancel']"/>
+                            <field name="partner_bank_ids" widget="many2many_tags" readonly="state in ['paid','cancel']"/>
+                            <field name="order_id" readonly="state in ['paid','cancel']" options="{'no_create': True}"/>
+                            <field name="account_move_id" readonly="state in ['paid','cancel']" options="{'no_create': True}"/>
+                            <field name="advance_payment" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Related documents">
+                            <field name="domain_signed_contract_id" invisible="1"/>
+                            <field name="domain_invoice_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="signed_contract_id" readonly="state in ['paid','cancel']" options="{'no_create': True}" domain="domain_signed_contract_id"/>
+                            <field name="contract_signing_date"/>
+                            <field name="handover_minutes_id" readonly="state in ['paid','cancel']" options="{'no_create': True}"/>
+                            <field name="date_handover"/>
+                            <field name="acceptance_minute_id" readonly="state in ['paid','cancel']" options="{'no_create': True}"/>
+                            <field name="date_acceptance" readonly="0"/>
+                            <field name="invoice_date"/>
+                            <field name="amount" readonly="state in ['paid','cancel']"/>
+                            <field name="vat" readonly="state in ['paid','cancel']"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Payment details">
+                            <field name="partner_id" readonly="state in ['paid','cancel']"/>
+                            <field name="payment_type" readonly="state in ['paid','cancel']"/>
+                            <field name="per_payment" readonly="state in ['paid','cancel']"/>
+                            <label for="duration_payment" readonly="state in ['paid','cancel']"/>
+                            <div class="o_row">
+                                <field name="duration_payment" readonly="state in ['paid','cancel']"/> <field name="duration_payment_type" readonly="state in ['paid','cancel']"/>
+                            </div>
+                            <field name="payment_method_id" widget="many2one" readonly="state in ['paid','cancel']"/>
+                            <field name="invoices_monitoring_result" readonly="state in ['paid','cancel']"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="payment_records" widget="html" readonly="state in ['paid','cancel']"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_recommend_payment_search" model="ir.ui.view">
+        <field name="name">view.recommend.payment.search</field>
+        <field name="model">recommend.payment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="customer_code"/>
+                <filter name="contract_signing_date" string="Contract signing date" date="contract_signing_date" default_period="this_year"/>
+                <group expand="1" string="Group By">
+                    <filter string="Customer" name="partner_id" domain="[]" context="{'group_by': 'partner_id'}"/>
+                    <filter string="State" name="state" domain="[]" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="recommend_payment_action" model="ir.actions.act_window">
+        <field name="name">Recommend payment</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">recommend.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_contract_signing_date': 1, 'search_default_partner_id': 1, 'search_default_state': 1}</field>
+    </record>
+
+
+    <menuitem id="recommend_payment_menuitem" name="Recommend payment" action="recommend_payment_action" parent="account.menu_finance_receivables"/>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Departments -->
+    <record id="dep_sales_1" model="hr.department">
+        <field name="name">Kinh doanh 1</field>
+    </record>
+    <record id="dep_sales_2" model="hr.department">
+        <field name="name">Kinh doanh 2</field>
+    </record>
+    <record id="dep_lab_1" model="hr.department">
+        <field name="name">Kỹ thuật Lab 1</field>
+    </record>
+    <record id="dep_lab_2" model="hr.department">
+        <field name="name">Kỹ thuật Lab 2</field>
+    </record>
+    <record id="dep_accounting" model="hr.department">
+        <field name="name">Kế toán</field>
+    </record>
+    <record id="dep_cskh" model="hr.department">
+        <field name="name">CSKH</field>
+    </record>
+    <record id="dep_it" model="hr.department">
+        <field name="name">IT</field>
+    </record>
+</odoo>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Handover document -->
+    <record id="handover_document_view_tree" model="ir.ui.view">
+        <field name="name">handover.document.tree</field>
+        <field name="model">handover.document</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="formality_id"/>
+                <field name="quantity"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="handover_document_view_form" model="ir.ui.view">
+        <field name="name">handover.document.form</field>
+        <field name="model">handover.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="formality_id"/>
+                            <field name="quantity"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="handover_document_action" model="ir.actions.act_window">
+        <field name="name">Handover document</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">handover.document</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Handover document minutes -->
+    <record id="handover_document_minutes_view_tree" model="ir.ui.view">
+        <field name="name">handover.document.minutes.tree</field>
+        <field name="model">handover.document.minutes</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date_create"/>
+                <field name="project"/>
+                <field name="signed_contract_id"/>
+                <field name="receiving_agency_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="handover_document_minutes_view_form" model="ir.ui.view">
+        <field name="name">handover.document.minutes.form</field>
+        <field name="model">handover.document.minutes</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_handover" string="Handover" type="object" class="btn-primary" invisible="state not in ('new')"/>
+                    <button name="action_cancel" string="Cancel" type="object" class="btn-primary" invisible="state not in ('completed','new')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Handover information">
+                            <field name="name" readonly="state in ('completed','cancel')"/>
+                            <field name="title" readonly="state in ('completed','cancel')"/>
+                            <field name="date_create" readonly="state in ('completed','cancel')"/>
+                            <field name="date_handover" readonly="0"/>
+                            <field name="project" readonly="state in ('completed','cancel')"/>
+                            <field name="handover_agency_id" readonly="state in ('completed','cancel')"/>
+                            <field name="receiving_agency_id" readonly="state in ('completed','cancel')" options="{'no_quick_create': True, 'no_create_edit': True}" force_save="1"/>
+                            <field name="partner_ids" widget="many2many_tags" invisible="1"/>
+                        </group>
+                        <group string="Order related">
+                            <field name="signed_contract_id" readonly="state in ('completed','cancel')" options="{'no_create': True}"/>
+                            <field name="date_signed" readonly="state not in ('new','completed','cancel')"/>
+                            <div class="g-col-sm-2" colspan="2"><div class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">Represent sign</div></div>
+                            <field name="receiving_represent_id" domain="[('id','in',partner_ids)]" readonly="state in ('completed','cancel')"
+                                   options="{'no_quick_create': True, 'no_create_edit': True}"/>
+                            <field name="handover_represend_id" readonly="state in ('completed','cancel')"/>
+                            <field name="is_print_signer" readonly="state in ('completed','cancel')"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="content"/>
+                    </group>
+                    <notebook>
+                        <page string="Handover content">
+                            <field name="details_ids" readonly="state in ('completed','cancel')">
+                                <tree editable="bottom">
+                                    <field name="handover_document_id"/>
+                                    <field name="has_name_company"/>
+                                    <field name="quantity"/>
+                                    <field name="formality_id"/>
+                                    <field name="supply_date"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="handover_document_minutes_action" model="ir.actions.act_window">
+        <field name="name">Handover document minutes</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">handover.document.minutes</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="view_shandover_document_minutes_search" model="ir.ui.view">
+        <field name="name">view.shandover.document.minutes.search</field>
+        <field name="model">handover.document.minutes</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="customer_code_receiving_represent_id"/>
+                <field name="customer_code_receiving_agency_id"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

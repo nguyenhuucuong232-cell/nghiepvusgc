@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 10 CRM Leads -->
+    <record id="lead_1" model="crm.lead">
+        <field name="name">Công ty May mặc An Phước</field>
+        <field name="contact_name">Nguyễn Văn An</field>
+        <field name="description">Hỏi về dịch vụ quan trắc khí thải nhà xưởng</field>
+        <field name="source_id">Website</field>
+        <field name="user_id" ref="user_sale_1"/>
+    </record>
+    <record id="lead_2" model="crm.lead">
+        <field name="name">Công ty Xây dựng Hòa Bình</field>
+        <field name="contact_name">Trần Văn Bình</field>
+        <field name="description">Quan trắc nước thải</field>
+        <field name="source_id">Email</field>
+        <field name="user_id" ref="user_sale_2"/>
+    </record>
+    <record id="lead_3" model="crm.lead">
+        <field name="name">Công ty Thép Việt</field>
+        <field name="contact_name">Lê Văn Việt</field>
+        <field name="description">Đo bụi công nghiệp</field>
+        <field name="source_id">Hotline</field>
+        <field name="user_id" ref="user_sale_1"/>
+    </record>
+    <record id="lead_4" model="crm.lead">
+        <field name="name">Công ty Dệt Thành Công</field>
+        <field name="contact_name">Phạm Thành Công</field>
+        <field name="description">Đo tiếng ồn</field>
+        <field name="source_id">Facebook</field>
+        <field name="user_id" ref="user_sale_2"/>
+    </record>
+    <record id="lead_5" model="crm.lead">
+        <field name="name">Công ty Nhựa Bình Minh</field>
+        <field name="contact_name">Nguyễn Bình Minh</field>
+        <field name="description">Quan trắc khí thải</field>
+        <field name="source_id">Website</field>
+        <field name="user_id" ref="user_sale_1"/>
+    </record>
+    <record id="lead_6" model="crm.lead">
+        <field name="name">Công ty Xi măng Hà Tiên</field>
+        <field name="contact_name">Lê Hà Tiên</field>
+        <field name="description">Đo rung động</field>
+        <field name="source_id">Email</field>
+        <field name="user_id" ref="user_sale_2"/>
+    </record>
+    <record id="lead_7" model="crm.lead">
+        <field name="name">Công ty Sơn Hà</field>
+        <field name="contact_name">Phạm Sơn Hà</field>
+        <field name="description">Đo VOC</field>
+        <field name="source_id">Hotline</field>
+        <field name="user_id" ref="user_sale_1"/>
+    </record>
+    <record id="lead_8" model="crm.lead">
+        <field name="name">Công ty Gỗ Trường Thành</field>
+        <field name="contact_name">Trường Thành</field>
+        <field name="description">Đo ánh sáng</field>
+        <field name="source_id">Facebook</field>
+        <field name="user_id" ref="user_sale_2"/>
+    </record>
+    <record id="lead_9" model="crm.lead">
+        <field name="name">Công ty Sữa Vinamilk</field>
+        <field name="contact_name">Nguyễn Sữa</field>
+        <field name="description">Quan trắc nước thải</field>
+        <field name="source_id">Website</field>
+        <field name="user_id" ref="user_sale_1"/>
+    </record>
+    <record id="lead_10" model="crm.lead">
+        <field name="name">Công ty Thực phẩm Acecook</field>
+        <field name="contact_name">Lê Acecook</field>
+        <field name="description">Đo khí CO2</field>
+        <field name="source_id">Email</field>
+        <field name="user_id" ref="user_sale_2"/>
+    </record>
+</odoo>

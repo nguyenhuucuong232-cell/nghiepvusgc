@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="product_product_customer_discount" model="product.product">
+            <field name="name">Customer Discount</field>
+            <field name="standard_price">0.0</field>
+            <field name="list_price">0.0</field>
+            <field name="detailed_type">service</field>
+            <field name="weight">0.00</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="description">Customer Discount</field>
+            <field name="default_code">CTDC_0001</field>
+            <field name="taxes_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

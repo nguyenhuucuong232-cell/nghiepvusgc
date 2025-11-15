@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- external layout overridden in original module removed for compatibility.
+         Define a minimal placeholder template to avoid XPath/parent-view validation errors
+         when loading addons during registry build. The full custom layout can be
+         re-enabled later once templates are adapted to the running Odoo version. -->
+    <template id="external_layout_standard_custom">
+        <t>External layout placeholder (core_sgc)</t>
+    </template>
+
+</odoo>

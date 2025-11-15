@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="signed_contract_search" model="ir.ui.view">
+        <field name="name">signed.contract.search</field>
+        <field name="model">signed.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="number_contract"/>
+                <field name="partner_id"/>
+                <field name="customer_code"/>
+                <field name="company_id"/>
+                <field name="user_id"/>
+                <group expand="1" string="Group By">
+                    <filter string="Partner" name="partner_id" context="{'group_by':'partner_id'}"/>
+                    <filter string="Company" name="company_id" context="{'group_by':'company_id'}"/>
+                    <filter string="Create Date" name="create_date" context="{'group_by':'create_date'}"/>
+                    <filter string="Responsible Employee" name="group_user_id" context="{'group_by':'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="signed_contract_view_form" model="ir.ui.view">
+        <field name="name">signed.contract.form</field>
+        <field name="model">signed.contract</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_new" string="New" type="object" groups="base.group_system" invisible="state == 'new'"/>
+                    <button name="action_notification_start_signed_contract" string="Start" class="btn-primary" type="object" invisible="state != 'new'"/>
+                    <button name="action_completion" string="Completion" class="btn-primary" type="object" invisible="state not in ['acceptance', 'partial_acceptance', 'processing']"
+                            groups="account.group_account_manager"/>
+                    <button name="action_cancel" string="Cancel" class="btn-primary" type="object"/>
+                    <!--                    <button name="action_recommend_payment" string="Recommend payment" type="object" invisible="state in ('new','canceled')"/>-->
+                    <button name="create_project" string="Create Project" class="btn-primary" type="object" invisible="state in ('canceled')"/>
+                    <button name="create_handover_document_minutes" string="Handover minutes" type="object" invisible="state in ('new','canceled')"/>
+                    <button name="action_sampling_record" string="Sampling Record" class="btn-primary" type="object" invisible="state in ('new','canceled')"/>
+                    <button name="action_create_ams" string="Create AMs" class="btn-primary" type="object" invisible="not show_action_create_ams"/>
+                    <!--                    invisible="state in ('completion','canceled'), ('sale_order_id.order_line.is_accept', '=', False)"-->
+                    <field name="state" widget="statusbar" statusbar_visible="new,processing,handover,acceptance,completion,canceled"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+                    <field name="show_action_create_ams" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="view_acceptance_minute" type="object" icon="fa-download">
+                            <field string="Acceptance minutes" name="acceptance_minute_count" widget="statinfo"/>
+                        </button>
+                        <!--                        <button class="oe_stat_button" name="action_view_project" string="Dự án" type="object" icon="fa-tasks"/>-->
+                        <button type="object"
+                                name="action_view_recommend_payment"
+                                class="oe_stat_button"
+                                icon="fa-font-awesome"
+                                invisible="recommend_payment_count == 0">
+                            <field name="recommend_payment_count" widget="statinfo" string="Recommend payment"/>
+                        </button>
+                        <button class="oe_stat_button" name="view_handover_document" type="object" icon="fa-truck">
+                            <field string="Handover minutes" name="handover_document_count" widget="statinfo"/>
+                        </button>
+                        <button name="action_view_sampling_record" type="object" class="oe_stat_button" icon="fa-pencil-square-o">
+                            <field name="sampling_record_count" widget="statinfo" string="Sampling Record"/>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="currency_id" invisible="1"/>
+                        <group string="Information Contract">
+
+                            <field name="recommend_payment_count" invisible="1"/>
+                            <field name="id_contract" invisible="1"/>
+                            <field name="number_contract" readonly="state != 'new'"/>
+                            <field name="internal_contract_code" readonly="1"/>
+                            <field name="form_contract_id" readonly="state != 'new'"/>
+                            <field name="contract_type_id" readonly="state != 'new'"/>
+                            <field name="order_id" domain="[('id','in',order_ids)]" options="{'no_create': True}" readonly="state != 'new'"/>
+                            <field name="order_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="user_id" readonly="state != 'new'"/>
+                            <field name="content_contract" required="1" readonly="state != 'new'"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="is_overdue"/>
+                            <field name="date_contract" readonly="state != 'new'"/>
+                            <field name="have_frequency"/>
+
+                        </group>
+                        <group string="Service provider(B)">
+                            <field name="company_id" readonly="state != 'new'"/>
+                            <!-- <field name="fax_company" readonly="state != 'new'"/> -->
+                            <field name="represent_employee_id" readonly="state != 'new'"/>
+                            <field name="company_partner_id" invisible="1"/>
+                            <field name="bank_ids" domain="[('partner_id','=', company_partner_id)]"
+                                   widget="many2many_tags" readonly="state != 'new'"/>
+                            <field name="according_to_power_of_attorney_no" invisible="1"/>
+                            <field name="according_to_power_of_attorney_no_1" readonly="state != 'new'"/>
+                            <field name="show_power_attorney_no" readonly="state != 'new'"/>
+                            <field name="overdue_reason_id" invisible="not is_overdue"/>
+                            <field name="detail_reason" invisible="not is_overdue"/>
+                        </group>
+                        <group string="Lessee service(A)">
+                            <field name="partner_id" domain="[('id','in',partner_ids)]" options="{'no_create': True}" readonly="state != 'new'"/>
+
+                            <field name="partner_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="fax_partner" readonly="state != 'new'"/>
+                            <field name="represent_partner_id" domain="['|',('parent_id.id','=',partner_id),('id','=',partner_id)]" readonly="state != 'new'"
+                                   options="{'no_quick_create': True, 'no_create_edit': True}"/>
+                            <field name="bank_id" domain="[('partner_id','=', partner_id)]"
+                                   readonly="state != 'new'"/>
+                            <field name="according_to_power_of_attorney_no_a" readonly="state not in ('new')"/>
+                            <field name="show_power_attorney_no_a" readonly="state != 'new'"/>
+                        </group>
+                        <group string="Terms of Contract">
+                            <field name="product_of_contract" readonly="state != 'new'"/>
+                            <field name="contract_quality" readonly="state != 'new'"/>
+                            <field name="formatlity_contract" readonly="state != 'new'"/>
+                            <field name="show_signer" readonly="state != 'new'"/>
+                            <field name="sampling_location" readonly="state != 'new'"/>
+                            <field name="sampling_time_taken" readonly="state != 'new'"/>
+
+                            <label for="contract_execution_time"/>
+                            <div style="display: flex; flex-wrap: nowrap;">
+                                <!-- <field name="remind_update_delay" class="oe_inline"/> days -->
+                                <field name="contract_execution_time" readonly="state != 'new'"/>
+                                <field name="contract_execution_option" readonly="state != 'new'"/>
+                            </div>
+
+                        </group>
+                        <group string="Terms of payment">
+                            <field name="condition" readonly="state != 'new'"/>
+                            <field name="payment_term_id" readonly="state != 'new'" invisible="1"/>
+
+                            <field name="payment_method_id" readonly="state != 'new'"/>
+                            <!--                            <field name="method_payments" readonly="state != 'new'"/>-->
+                            <!-- <field name="account_id" domain="[('company_id','=',company_id),('type','=','bank')]"/> -->
+                            <!-- <field name="branch"/> -->
+                        </group>
+                        <group>
+                            <label for="time_allowed_payment"/>
+                            <div style="display: flex; flex-wrap: nowrap;">
+                                <!-- <field name="remind_update_delay" class="oe_inline"/> days -->
+                                <field name="time_allowed_payment" readonly="state != 'new'"/>
+                                <field name="allowed_payment_option" readonly="state != 'new'"/>
+                            </div>
+                        </group>
+                        <field name="order_line" mode="tree" widget="section_and_note_one2many" options="{'no_open': True}" readonly="0">
+                            <tree editable="false" delete="0">
+                                <field name="is_accept" column_invisible="1"/>
+                                <field name="display_type" force_save="1" column_invisible="1"/>
+                                <field name="stt" readonly="1"/>
+                                <field name="product_id" readonly="1"/>
+                                <field name="name" readonly="1"/>
+                                <field name="product_uom_qty" readonly="1"/>
+                                <field name="frequency" column_invisible="not parent.have_frequency" readonly="1"/>
+                                <field name="product_uom" readonly="1"/>
+                                <field name="price_unit" readonly="1"/>
+                                <field name="acceptance_frequency" readonly="1"/>
+                                <field name="tax_id" widget="many2many_tags" readonly="1"/>
+                                <field name="price_subtotal" readonly="1"/>
+                            </tree>
+                        </field>
+                        <group class="oe_subtotal_footer oe_right" colspan="2" name="sale_total" invisible="not order_id">
+                            <!--                             <div colspan="2" class="o_row" >
+                                                            <label for="customer_discount"/>
+                                                            <field name="customer_discount" nolabel="1" style="width:65px !important" />
+                                                        </div>
+                                                        <div colspan="2" class="o_row" >
+                                                            <label for="price_after_discount"/>
+                                                            <field name="price_after_discount" nolabel="1" style="width:65px !important" />
+                                                        </div> -->
+                            <!-- <field name="tax_totals" widget="account-tax-totals-field" nolabel="1" colspan="2" readonly="1"/> -->
+                            <!-- <field name="tax_totals" position="replace"> -->
+                            <!-- <div class="o_row" colspan="2">
+                                <field name="tax_totals" widget="account-tax-totals-field-custom" nolabel="1" colspan="2" readonly="1"/>
+                            </div> -->
+                            <div colspan="2" class="o_row">
+                                <label for="amount_before_discount"/>
+                                <field name="amount_before_discount" nolabel="1" style="width:105px !important"/>
+                            </div>
+                            <div colspan="2" class="o_row">
+                                <label for="customer_discount"/>
+                                <field name="customer_discount" nolabel="1" style="width:105px !important"/>
+                            </div>
+                            <div colspan="2" class="o_row">
+                                <label for="amount_untaxed"/>
+                                <field name="amount_untaxed" nolabel="1" style="width:105px !important"/>
+                            </div>
+                            <div colspan="2" class="o_row">
+                                <label for="amount_tax"/>
+                                <field name="amount_tax" nolabel="1" style="width:105px !important"/>
+                            </div>
+                            <div colspan="2" class="o_row">
+                                <label for="amount_total"/>
+                                <field name="amount_total" nolabel="1" style="width:105px !important"/>
+                            </div>
+                            <!-- </field> -->
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Cấu hình file in">
+                            <group>
+                                <group>
+                                    <field name="line_height"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="signed_contract_view_tree" model="ir.ui.view">
+        <field name="name">signed.contract.tree</field>
+        <field name="model">signed.contract</field>
+        <field name="arch" type="xml">
+            <tree default_order="date_contract desc" decoration-danger="is_overdue == True and state != 'completion'">
+                <field name="is_overdue" column_invisible="True"/>
+                <field name="number_contract" string="Number" optional="hide"/>
+                <field name="internal_contract_code" optional="show"/>
+                <field name="content_contract" string="Content"/>
+                <field name="user_id"/>
+                <field name="partner_id" string="Lessee service(A)"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount_total" widget="monetary" sum="Amount Total"/>
+                <field name="order_id" string="Order Code"/>
+                <field name="date_contract"/>
+                <field name="start_date" string="Implementation date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="signed_contract_action" model="ir.actions.act_window">
+        <field name="name">Signed Contract</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">signed.contract</field>
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+
+    <record id="giay_uy_quyen_view_form" model="ir.ui.view">
+        <field name="name">giay.uy.quyen.form</field>
+        <field name="model">giay.uy.quyen</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title mb24">
+                        <h1>
+                            <field name="name"></field>
+                        </h1>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="giay_uy_quyen_view_tree" model="ir.ui.view">
+        <field name="name">giay.uy.quyen.tree</field>
+        <field name="model">giay.uy.quyen</field>
+        <field name="arch" type="xml">
+            <tree editable="top">
+                <field name="active_status"/>
+                <field name="name"/>
+                <!-- <field name="active"/> -->
+            </tree>
+        </field>
+    </record>
+
+    <record id="giay_uy_quyen_action" model="ir.actions.act_window">
+        <field name="name">Giấy ủy quyền</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">giay.uy.quyen</field>
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+</odoo>

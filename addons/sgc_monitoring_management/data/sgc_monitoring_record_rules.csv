@@ -1,0 +1,11 @@
+id,name,model_id:id,domain_force,perm_read,perm_write,perm_create,perm_unlink,groups:id
+sgc_base_multi_company_rule,SGC Base Multi-Company Rule,,[('company_id', 'in', company_ids + [False])],True,True,True,False,base.group_user
+sgc_strict_multi_company_rule,SGC Strict Multi-Company Rule,,[('company_id', 'in', company_ids)],True,True,True,False,base.group_user
+sgc_monitoring_test_rule,SGC Monitoring Test Multi-Company,model_sgc_monitoring_test,False,True,True,True,False,
+sgc_monitoring_bom_rule,SGC Monitoring BOM Multi-Company,model_sgc_monitoring_bom,False,True,True,True,False,
+sgc_equipment_borrow_history_rule,SGC Borrow History Multi-Company,model_sgc_equipment_borrow_history,False,True,True,True,False,
+sgc_monitoring_stage_rule,SGC Monitoring Stage Multi-Company,model_sgc_monitoring_stage,False,True,True,True,False,
+sgc_monitoring_sop_rule,SGC Monitoring SOP Multi-Company,model_sgc_monitoring_sop,False,True,True,True,False,
+sgc_equipment_accessory_rule,SGC Equipment Accessory Multi-Company,model_sgc_equipment_accessory,False,True,True,True,False,
+sgc_micro_strain_rule,SGC Micro Strain Multi-Company,model_sgc_micro_strain,False,True,True,True,False,
+sgc_department_convention_rule,SGC Department Convention Multi-Company,model_sgc_department_convention,False,True,True,True,False,

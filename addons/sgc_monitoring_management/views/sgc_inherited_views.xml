@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_maintenance_equipment_form_inherit_sgc" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.inherit.sgc</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <header>
+                    <button name="action_borrow_equipment" 
+                            string="Mượn Thiết Bị" 
+                            type="object" 
+                            class="oe_highlight" 
+                            invisible="borrow_status == 'borrowed'"/>
+                    <button name="action_return_equipment" 
+                            string="Trả Thiết Bị" 
+                            type="object" 
+                            class="oe_highlight" 
+                            invisible="borrow_status == 'available'"/>
+                    <field name="borrow_status" widget="statusbar" statusbar_visible="available,borrowed"/>
+                </header>
+            </xpath>
+            
+            <notebook position="inside">
+                <page string="Thông tin LIMS (SGC)">
+                    <group string="Trạng thái Mượn/Trả">
+                        <field name="current_borrower_id"/>
+                        <field name="borrow_date"/>
+                    </group>
+                </page>
+                
+                <page string="Lịch sử Mượn/Trả">
+                    <field name="borrow_history_ids" readonly="1">
+                        <list>
+                            <field name="borrow_date"/>
+                            <field name="borrower_id"/>
+                            <field name="return_date"/>
+                            <field name="note"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+            
+        </field>
+    </record>
+
+    <record id="view_product_template_form_inherit_sgc" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.sgc</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Thông tin LIMS (SGC)">
+                    <group>
+                        <group string="Phân loại Vật tư">
+                            <field name="department_id"/>
+                            <field name="product_classification"/>
+                            <field name="sample_type_usage"/>
+                        </group>
+                        <group string="Thông tin Hóa chất">
+                            <field name="full_chemical_name"/>
+                            <field name="short_name"/>
+                            <field name="cas_code"/>
+                            <field name="open_expiration_days"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="responsible_user_id"/>
+                        <field name="storage_location"/>
+                        <field name="linked_test_ids" widget="many2many_tags"/>
+                    </group>
+                    <group string="Hình ảnh nhận diện">
+                        <field name="image_1" widget="image" class="oe_avatar"/>
+                        <field name="image_2" widget="image" class="oe_avatar"/>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+</odoo>

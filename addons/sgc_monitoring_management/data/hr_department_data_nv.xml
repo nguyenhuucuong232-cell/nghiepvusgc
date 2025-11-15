@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Phòng ban Công nghệ Thông tin -->
+    <record id="department_it_nv" model="hr.department">
+        <field name="name">Phòng Công nghệ Thông tin</field>
+        <field name="company_id">1</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Phòng ban Nhân sự -->
+    <record id="department_hr_nv" model="hr.department">
+        <field name="name">Phòng Nhân sự</field>
+        <field name="company_id">1</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Phòng ban Tài chính -->
+    <record id="department_finance_nv" model="hr.department">
+        <field name="name">Phòng Tài chính</field>
+        <field name="company_id">1</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Phòng ban Kinh doanh -->
+    <record id="department_sales_nv" model="hr.department">
+        <field name="name">Phòng Kinh doanh</field>
+        <field name="company_id">1</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Phòng ban Marketing -->
+    <record id="department_marketing_nv" model="hr.department">
+        <field name="name">Phòng Marketing</field>
+        <field name="company_id">1</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

@@ -1,0 +1,89 @@
+====================================================================================================
+DANH SÁCH TÀI KHOẢN ĐĂNG NHẬP TOÀN BỘ HỆ THỐNG ODOO
+====================================================================================================
+
+URL: http://localhost:10019
+Database: odoo19
+Mật khẩu chung: admin123
+
+
+====================================================================================================
+🏢 Công ty Cổ phần Môi Trường và An Toàn Lao Động Miền Nam
+====================================================================================================
+
+  📧 pgd.kinhdoanh@moitruongatld.vn                     | 👤 Lê Văn Thành
+  📧 pgd.kythuat@moitruongatld.vn                       | 👤 Nguyễn Thị Hồng Nhung
+  📧 giamdoc@moitruongatld.vn                           | 👤 Trần Quốc Tuấn
+  📧 ktv.domtld@moitruongatld.vn                        | 👤 Bùi Đức Hải
+  📧 cvvsld@moitruongatld.vn                            | 👤 Lý Thị Mai Anh
+  📧 tpatvs@moitruongatld.vn                            | 👤 Ngô Thanh Bình
+  📧 danhgiaruiro@moitruongatld.vn                      | 👤 Phan Thị Ngọc
+  📧 ksatld@moitruongatld.vn                            | 👤 Trương Văn Nam
+  📧 tphcns@moitruongatld.vn                            | 👤 Lê Thị Thanh Huyền
+  📧 hanhchinh@moitruongatld.vn                         | 👤 Phan Văn Đạt
+  📧 cskh@moitruongatld.vn                              | 👤 Huỳnh Thị Thanh Thảo
+  📧 tpkd@moitruongatld.vn                              | 👤 Phạm Minh Đức
+  📧 nvkd1@moitruongatld.vn                             | 👤 Võ Thị Ánh Tuyết
+  📧 nvkd2@moitruongatld.vn                             | 👤 Đặng Văn Hiệp
+  📧 nvketoan@moitruongatld.vn                          | 👤 Nguyễn Văn Tài
+  📧 ketoan@moitruongatld.vn                            | 👤 Trương Thị Kim Ngân
+  📧 tpquantrac@moitruongatld.vn                        | 👤 Hoàng Văn Tuấn
+  📧 ktv.phantich@moitruongatld.vn                      | 👤 Nguyễn Văn Hùng
+  📧 ktv.hoa@moitruongatld.vn                           | 👤 Trần Thị Thu Hà
+  📧 qaqc@moitruongatld.vn                              | 👤 Vũ Minh Khoa
+  📧 ktv.laymau@moitruongatld.vn                        | 👤 Đỗ Thị Hương
+  📧 capphep@moitruongatld.vn                           | 👤 Cao Thị Phương
+  📧 tptuvan@moitruongatld.vn                           | 👤 Lâm Quốc Việt
+  📧 tuvan.dtm@moitruongatld.vn                         | 👤 Nguyễn Thị Lan Anh
+  📧 thietke@moitruongatld.vn                           | 👤 Đinh Văn Toàn
+
+====================================================================================================
+🏢 TNHH Quan Trắc Môi Trường Xanh
+====================================================================================================
+
+  📧 giamdoc@quantracxanh.vn                            | 👤 Nguyễn Văn Minh
+  📧 pgd@quantracxanh.vn                                | 👤 Trần Thị Hương
+  📧 ketoan@quantracxanh.vn                             | 👤 Lê Thị Thanh
+  📧 hanhchinh@quantracxanh.vn                          | 👤 Phạm Văn Tài
+  📧 nvkd2@quantracxanh.vn                              | 👤 Hoàng Văn Đức
+  📧 tpkd@quantracxanh.vn                               | 👤 Lê Hoàng Nam
+  📧 nvkd1@quantracxanh.vn                              | 👤 Phạm Thị Mai
+  📧 marketing@quantracxanh.vn                          | 👤 Vũ Thị Lan
+  📧 ktvhoa@quantracxanh.vn                             | 👤 Huỳnh Thị Thu
+  📧 qc@quantracxanh.vn                                 | 👤 Nguyễn Minh Tuấn
+  📧 ktvvisinh@quantracxanh.vn                          | 👤 Trần Thị Phương
+  📧 tptn@quantracxanh.vn                               | 👤 Võ Đức Thành
+  📧 ktvsinh@quantracxanh.vn                            | 👤 Đỗ Văn Long
+  📧 ktvkhongkhi@quantracxanh.vn                        | 👤 Bùi Thị Ngọc
+  📧 laymau@quantracxanh.vn                             | 👤 Lý Thị Hà
+  📧 tpquantrac@quantracxanh.vn                         | 👤 Ngô Thanh Tùng
+  📧 ktvdat@quantracxanh.vn                             | 👤 Phan Minh Quân
+  📧 ktvnuoc@quantracxanh.vn                            | 👤 Đặng Văn Hải
+  📧 tuvan1@quantracxanh.vn                             | 👤 Hoàng Thị Linh
+  📧 tuvan2@quantracxanh.vn                             | 👤 Đặng Quốc Hùng
+
+====================================================================================================
+🏢 TNHH Xử Lý Nước Thải Công Nghiệp Đồng Nai
+====================================================================================================
+
+  📧 giamdoc@xlnuocthai-dongnai.vn                      | 👤 Nguyễn Hoàng Minh
+  📧 pgd@xlnuocthai-dongnai.vn                          | 👤 Trần Văn Công
+  📧 ketoan@xlnuocthai-dongnai.vn                       | 👤 Cao Thị Ngọc
+  📧 hanhchinh@xlnuocthai-dongnai.vn                    | 👤 Lâm Văn Toàn
+  📧 cskh@xlnuocthai-dongnai.vn                         | 👤 Lý Thị Ánh
+  📧 tpkd@xlnuocthai-dongnai.vn                         | 👤 Phan Thị Thu Hà
+  📧 nvkd@xlnuocthai-dongnai.vn                         | 👤 Đỗ Văn Long
+  📧 ktv.phantich@xlnuocthai-dongnai.vn                 | 👤 Bùi Văn Tài
+  📧 tpphanttich@xlnuocthai-dongnai.vn                  | 👤 Trương Thị Mai
+  📧 ksthietke@xlnuocthai-dongnai.vn                    | 👤 Huỳnh Văn Sơn
+  📧 ksgsamsat@xlnuocthai-dongnai.vn                    | 👤 Nguyễn Thị Lan
+  📧 tpthietke@xlnuocthai-dongnai.vn                    | 👤 Đinh Quốc Việt
+  📧 congnhan1@xlnuocthai-dongnai.vn                    | 👤 Hoàng Văn Bình
+  📧 tpvanhanh@xlnuocthai-dongnai.vn                    | 👤 Lê Thanh Tùng
+  📧 congnhan2@xlnuocthai-dongnai.vn                    | 👤 Ngô Văn Hùng
+  📧 ksvanhanh@xlnuocthai-dongnai.vn                    | 👤 Phạm Văn Đạt
+  📧 ktv.dienco@xlnuocthai-dongnai.vn                   | 👤 Võ Minh Quân
+
+====================================================================================================
+Tổng số: 62 tài khoản
+====================================================================================================

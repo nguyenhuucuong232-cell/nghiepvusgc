@@ -1,0 +1,8 @@
+UncaughtPromiseError > TypeError
+
+Uncaught Promise > Cannot read properties of undefined (reading 'writeText')
+
+Occured on 100.122.93.102:10019 on 2025-11-12 00:56:36 GMT
+
+TypeError: Cannot read properties of undefined (reading 'writeText')
+    at http://100.122.93.102:10019/web/assets/25319f5/web.assets_web.min.js:27448:1340

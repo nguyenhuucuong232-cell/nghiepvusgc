@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <record id="email_template_oved_opportunity_to_potential" model="mail.template">
+            <field name="name">[THÔNG BÁO] Đã chuyển Cơ hội về Tiềm năng</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="email_from">{{(user.email_formatted)}}</field>
+            <field name="email_to">{{ object.email_formatted }}</field>
+            <field name="partner_to"></field>
+            <field name="subject">[THÔNG BÁO] Đã chuyển Cơ hội về Tiềm năng</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <span>Các Cơ hội </span>
+    <t t-foreach="ctx['lead_ids']" t-as="lead">
+        <t t-if="not lead_first">, 
+        </t>
+        <span><a t-attf-href="{{ object.get_base_url() }}/web#view_type=form&amp;model=crm.lead&amp;id={{ lead.id }}"><t t-out="lead.display_name"/></a></span>
+    </t>    
+    <span> đã chuyển về Tiềm năng, do Cơ hội không tương tác quá <t t-out="ctx['process_time']"/> ngày kể từ lần Nhân viên kinh doanh tương tác cuối cùng.</span>
+</div>
+            </field>
+            <field name="lang">vi_VN</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    <record id="email_template_reminder_lead" model="mail.template">
+            <field name="name">[NHẮC] Cần tương tác với Cơ hội của khách hàng</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="email_from">{{(user.email_formatted)}}</field>
+            <field name="email_to">{{ object.email_formatted }}</field>
+            <field name="partner_to"></field>
+            <field name="subject">[NHẮC] Cần tương tác với Cơ hội của khách hàng</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <span>Bạn cần tương tác với Cơ hội </span>
+    <t t-foreach="ctx['lead_ids']" t-as="lead">
+        <t t-if="not lead_first">, 
+        </t>
+        <span><a t-attf-href="{{ object.get_base_url() }}/web#view_type=form&amp;model=crm.lead&amp;id={{ lead.id }}"><t t-out="lead.display_name"/></a></span>
+    </t>    
+    <span>trước ngày <t t-out="ctx['last_time']"/> để tránh hệ thống chuyển Cơ hội về Lead.  </span>
+</div>
+            </field>
+            <field name="lang">vi_VN</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <!-- 5 phòng ban cho CÔNG TY CỔ PHẦN AN TOÀN SỨC KHỎE MÔI TRƯỜNG NAM VIỆT (company_id=3) -->
+    <record id="department_it_atmtnv" model="hr.department">
+        <field name="name">Phòng Công nghệ Thông tin</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="active">True</field>
+    </record>
+
+    <record id="department_hr_atmtnv" model="hr.department">
+        <field name="name">Phòng Nhân sự</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="active">True</field>
+    </record>
+
+    <record id="department_finance_atmtnv" model="hr.department">
+        <field name="name">Phòng Tài chính</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="active">True</field>
+    </record>
+
+    <record id="department_sales_atmtnv" model="hr.department">
+        <field name="name">Phòng Kinh doanh</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="active">True</field>
+    </record>
+
+    <record id="department_safety_atmtnv" model="hr.department">
+        <field name="name">Phòng An toàn</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="active">True</field>
+    </record>
+</data>
+</odoo>

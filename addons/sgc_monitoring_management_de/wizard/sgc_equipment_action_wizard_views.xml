@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_sgc_equipment_action_wizard_form" model="ir.ui.view">
+            <field name="name">sgc.equipment.action.wizard.form</field>
+            <field name="model">sgc.equipment.action.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="equipment_id"/>
+                        <field name="action_type" invisible="1"/>
+                        <field name="note" placeholder="Ghi chú tình trạng thiết bị..."/>
+                        <field name="image_1" widget="image"/>
+                        <field name="image_2" widget="image"/>
+                    </group>
+                    <footer>
+                        <button name="confirm_action" 
+                                string="Xác nhận" 
+                                type="object" 
+                                class="oe_highlight"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

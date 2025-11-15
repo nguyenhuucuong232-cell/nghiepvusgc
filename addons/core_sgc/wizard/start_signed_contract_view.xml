@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Wizard View -->
+        <record id="view_co_start_signed_contract" model="ir.ui.view">
+            <field name="name">co.start.signed.contract.wizard.form</field>
+            <field name="model">co.start.signed.contract</field>
+            <field name="arch" type="xml">
+                <form string="Start Signed Contract">
+                    <group>
+                        <field name="message"/>
+                    </group>
+                    <footer>
+                        <button string="Yes" type="object" name="action_start_contract" class="btn-primary"/>
+                        <button string="No" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action for the Wizard -->
+        <record id="action_co_start_signed_contract" model="ir.actions.act_window">
+            <field name="name">Start Signed Contract</field>
+            <field name="res_model">co.start.signed.contract</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

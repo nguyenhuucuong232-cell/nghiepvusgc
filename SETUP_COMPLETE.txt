@@ -1,0 +1,117 @@
+===============================================================================
+✅ ĐÃ TẠO THÀNH CÔNG 10 CÔNG TY MÔI TRƯỜNG VÀO ODOO19
+===============================================================================
+
+🌐 Truy cập: http://localhost:10019
+📊 Database: odoo19
+👤 Username: admin
+🔑 Password: admin
+
+===============================================================================
+🏢 10 CÔNG TY ĐÃ TẠO
+===============================================================================
+
+✅ 1. Công ty TNHH Quan Trắc Môi Trường Xanh (TP.HCM)
+✅ 2. Công ty Cổ phần Môi Trường và An Toàn Lao Động Miền Nam (Tiền Giang)
+✅ 3. Công ty TNHH Xử Lý Nước Thải Công Nghiệp Đồng Nai (Đồng Nai)
+✅ 4. Trung Tâm Tư Vấn Môi Trường và Năng Lượng Bền Vững (Bình Dương)
+✅ 5. Công ty TNHH Kiểm Kê Khí Nhà Kính và Tín Chỉ Carbon (Cần Thơ)
+✅ 6. Công ty Cổ phần Phân Tích Môi Trường Miền Tây (Sóc Trăng)
+✅ 7. Công ty TNHH Quan Trắc Môi Trường Lao Động An Toàn (Vũng Tàu)
+✅ 8. Công ty TNHH Giải Pháp Xử Lý Nước Thải Đô Thị (Bình Dương)
+✅ 9. Công ty Cổ phần Tư Vấn và Đánh Giá Tác Động Môi Trường (Vĩnh Long)
+✅ 10. Trung Tâm Nghiên Cứu và Ứng Dụng Công Nghệ Môi Trường (An Giang)
+
+===============================================================================
+👁️  XEM CÔNG TY TRONG ODOO
+===============================================================================
+
+1. Đăng nhập: http://localhost:10019
+   - Database: odoo19
+   - Username: admin
+   - Password: admin
+
+2. Vào menu: Settings → Users & Companies → Companies
+
+3. Bạn sẽ thấy 11 công ty:
+   - My Company (mặc định)
+   - 10 công ty môi trường vừa tạo
+
+===============================================================================
+🔄 CHUYỂN ĐỔI GIỮA CÁC CÔNG TY
+===============================================================================
+
+Click vào tên công ty ở góc trên bên phải màn hình
+→ Chọn công ty muốn làm việc
+
+===============================================================================
+✏️  TÙY CHỈNH THÔNG TIN CÔNG TY
+===============================================================================
+
+Settings → Users & Companies → Companies → Chọn công ty → Edit
+
+Có thể sửa:
+  ✅ Logo công ty
+  ✅ Tên, địa chỉ
+  ✅ Phone, Email, Website
+  ✅ Mã số thuế (VAT)
+  ✅ Thông tin ngân hàng
+  ✅ Chữ ký điện tử
+
+===============================================================================
+👥 TẠO USERS CHO TỪNG CÔNG TY (THỦ CÔNG)
+===============================================================================
+
+Settings → Users & Companies → Users → Create
+
+Ví dụ tạo user cho "Quan Trắc Xanh":
+
+  Name: Admin Quan Trắc Xanh
+  Email: admin@quantracxanh.vn
+  Password: xanh2025
+  
+  Tab "Access Rights":
+    - Chọn: Internal User
+    - Hoặc: Administrator (nếu muốn quyền admin)
+  
+  Tab "Companies":
+    - Allowed Companies: Chọn công ty tương ứng
+    - Default Company: Chọn công ty chính
+
+Lưu ý: Username = Email
+
+===============================================================================
+💡 GỢI Ý USERNAME/PASSWORD CHO 10 CÔNG TY
+===============================================================================
+
+1️⃣  admin@quantracxanh.vn / xanh2025
+2️⃣  admin@mtldmiennam.vn / laodong2025
+3️⃣  admin@dongnaiwater.vn / nuoc2025
+4️⃣  admin@moitruongbenvung.vn / benvung2025
+5️⃣  admin@ghginventory.vn / carbon2025
+6️⃣  admin@envilab-mt.vn / lab2025
+7️⃣  admin@ohsmonitoring.vn / ohs2025
+8️⃣  admin@urbancleaning.vn / urban2025
+9️⃣  admin@enviconsulting.vn / eia2025
+🔟 admin@envitech.vn / tech2025
+
+===============================================================================
+💾 BACKUP TỰ ĐỘNG
+===============================================================================
+
+✅ Đã cài đặt backup tự động lúc 4:00 sáng
+✅ Chỉ database odoo19 sẽ được backup
+✅ Lưu 7 ngày, tự động xóa backup cũ
+✅ Location: /home/sgc/odoo-19-docker-compose/backups/
+
+Kiểm tra: crontab -l
+Chạy ngay: /home/sgc/odoo-19-docker-compose/scripts/backup_odoo.sh
+
+===============================================================================
+📚 TÀI LIỆU THAM KHẢO
+===============================================================================
+
+cat /home/sgc/odoo-19-docker-compose/COMPANY_LOGIN_INFO.md
+cat /home/sgc/odoo-19-docker-compose/ENVIRONMENTAL_COMPANIES.md
+
+===============================================================================

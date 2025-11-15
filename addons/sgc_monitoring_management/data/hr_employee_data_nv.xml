@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Quản lý Phòng Công nghệ Thông tin -->
+    <record id="employee_it_manager_nv" model="hr.employee">
+        <field name="name">Phạm Văn Đức</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_it_nv"/>
+        <field name="work_email">pham.van.duc@namviet.com</field>
+        <field name="job_title">Quản lý Phòng Công nghệ Thông tin</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_it_manager_nv"/>
+    </record>
+
+    <!-- Nhân viên Phòng Công nghệ Thông tin -->
+    <record id="employee_it_1_nv" model="hr.employee">
+        <field name="name">Nguyễn Thị Lan</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_it_nv"/>
+        <field name="work_email">nguyen.thi.lan@namviet.com</field>
+        <field name="job_title">Nhân viên Công nghệ Thông tin</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_it_1_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_it_manager_nv"/>
+    </record>
+
+    <record id="employee_it_2_nv" model="hr.employee">
+        <field name="name">Trần Văn Minh</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_it_nv"/>
+        <field name="work_email">tran.van.minh@namviet.com</field>
+        <field name="job_title">Nhân viên Công nghệ Thông tin</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_it_2_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_it_manager_nv"/>
+    </record>
+
+    <record id="employee_it_3_nv" model="hr.employee">
+        <field name="name">Lê Thị Hoa</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_it_nv"/>
+        <field name="work_email">le.thi.hoa@namviet.com</field>
+        <field name="job_title">Nhân viên Công nghệ Thông tin</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_it_3_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_it_manager_nv"/>
+    </record>
+
+    <record id="employee_it_4_nv" model="hr.employee">
+        <field name="name">Hoàng Văn Tùng</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_it_nv"/>
+        <field name="work_email">hoang.van.tung@namviet.com</field>
+        <field name="job_title">Nhân viên Công nghệ Thông tin</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_it_4_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_it_manager_nv"/>
+    </record>
+
+    <!-- Quản lý Phòng Nhân sự -->
+    <record id="employee_hr_manager_nv" model="hr.employee">
+        <field name="name">Đỗ Văn Sơn</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_hr_nv"/>
+        <field name="work_email">do.van.son@namviet.com</field>
+        <field name="job_title">Quản lý Phòng Nhân sự</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_hr_manager_nv"/>
+    </record>
+
+    <!-- Nhân viên Phòng Nhân sự -->
+    <record id="employee_hr_1_nv" model="hr.employee">
+        <field name="name">Vũ Thị Mai</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_hr_nv"/>
+        <field name="work_email">vu.thi.mai@namviet.com</field>
+        <field name="job_title">Nhân viên Nhân sự</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_hr_1_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_hr_manager_nv"/>
+    </record>
+
+    <record id="employee_hr_2_nv" model="hr.employee">
+        <field name="name">Bùi Văn Hải</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_hr_nv"/>
+        <field name="work_email">bui.van.hai@namviet.com</field>
+        <field name="job_title">Nhân viên Nhân sự</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_hr_2_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_hr_manager_nv"/>
+    </record>
+
+    <record id="employee_hr_3_nv" model="hr.employee">
+        <field name="name">Đinh Thị Linh</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_hr_nv"/>
+        <field name="work_email">dinh.thi.linh@namviet.com</field>
+        <field name="job_title">Nhân viên Nhân sự</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_hr_3_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_hr_manager_nv"/>
+    </record>
+
+    <record id="employee_hr_4_nv" model="hr.employee">
+        <field name="name">Ngô Văn Đức</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_hr_nv"/>
+        <field name="work_email">ngo.van.duc@namviet.com</field>
+        <field name="job_title">Nhân viên Nhân sự</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_hr_4_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_hr_manager_nv"/>
+    </record>
+
+    <!-- Quản lý Phòng Tài chính -->
+    <record id="employee_finance_manager_nv" model="hr.employee">
+        <field name="name">Trương Thị Nga</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_finance_nv"/>
+        <field name="work_email">truong.thi.nga@namviet.com</field>
+        <field name="job_title">Quản lý Phòng Tài chính</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_finance_manager_nv"/>
+    </record>
+
+    <!-- Nhân viên Phòng Tài chính -->
+    <record id="employee_finance_1_nv" model="hr.employee">
+        <field name="name">Lý Văn Phong</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_finance_nv"/>
+        <field name="work_email">ly.van.phong@namviet.com</field>
+        <field name="job_title">Nhân viên Tài chính</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_finance_1_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_finance_manager_nv"/>
+    </record>
+
+    <record id="employee_finance_2_nv" model="hr.employee">
+        <field name="name">Tô Thị Quyên</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_finance_nv"/>
+        <field name="work_email">to.thi.quyen@namviet.com</field>
+        <field name="job_title">Nhân viên Tài chính</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_finance_2_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_finance_manager_nv"/>
+    </record>
+
+    <record id="employee_finance_3_nv" model="hr.employee">
+        <field name="name">Đặng Văn Sơn</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_finance_nv"/>
+        <field name="work_email">dang.van.son@namviet.com</field>
+        <field name="job_title">Nhân viên Tài chính</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_finance_3_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_finance_manager_nv"/>
+    </record>
+
+    <record id="employee_finance_4_nv" model="hr.employee">
+        <field name="name">Mai Thị Trang</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_finance_nv"/>
+        <field name="work_email">mai.thi.trang@namviet.com</field>
+        <field name="job_title">Nhân viên Tài chính</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_finance_4_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_finance_manager_nv"/>
+    </record>
+
+    <!-- Quản lý Phòng Kinh doanh -->
+    <record id="employee_sales_manager_nv" model="hr.employee">
+        <field name="name">Vương Văn Tùng</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_sales_nv"/>
+        <field name="work_email">vuong.van.tung@namviet.com</field>
+        <field name="job_title">Quản lý Phòng Kinh doanh</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_sales_manager_nv"/>
+    </record>
+
+    <!-- Nhân viên Phòng Kinh doanh -->
+    <record id="employee_sales_1_nv" model="hr.employee">
+        <field name="name">Châu Thị Uyên</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_sales_nv"/>
+        <field name="work_email">chau.thi.uyen@namviet.com</field>
+        <field name="job_title">Nhân viên Kinh doanh</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_sales_1_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_sales_manager_nv"/>
+    </record>
+
+    <record id="employee_sales_2_nv" model="hr.employee">
+        <field name="name">Lâm Văn Vinh</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_sales_nv"/>
+        <field name="work_email">lam.van.vinh@namviet.com</field>
+        <field name="job_title">Nhân viên Kinh doanh</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_sales_2_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_sales_manager_nv"/>
+    </record>
+
+    <record id="employee_sales_3_nv" model="hr.employee">
+        <field name="name">Hà Thị Xuân</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_sales_nv"/>
+        <field name="work_email">ha.thi.xuan@namviet.com</field>
+        <field name="job_title">Nhân viên Kinh doanh</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_sales_3_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_sales_manager_nv"/>
+    </record>
+
+    <record id="employee_sales_4_nv" model="hr.employee">
+        <field name="name">Đào Văn Yên</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_sales_nv"/>
+        <field name="work_email">dao.van.yen@namviet.com</field>
+        <field name="job_title">Nhân viên Kinh doanh</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_sales_4_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_sales_manager_nv"/>
+    </record>
+
+    <!-- Quản lý Phòng Marketing -->
+    <record id="employee_marketing_manager_nv" model="hr.employee">
+        <field name="name">Phan Thị Ánh</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_marketing_nv"/>
+        <field name="work_email">phan.thi.anh@namviet.com</field>
+        <field name="job_title">Quản lý Phòng Marketing</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_marketing_manager_nv"/>
+    </record>
+
+    <!-- Nhân viên Phòng Marketing -->
+    <record id="employee_marketing_1_nv" model="hr.employee">
+        <field name="name">Thái Văn Bình</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_marketing_nv"/>
+        <field name="work_email">thai.van.binh@namviet.com</field>
+        <field name="job_title">Nhân viên Marketing</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_marketing_1_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_marketing_manager_nv"/>
+    </record>
+
+    <record id="employee_marketing_2_nv" model="hr.employee">
+        <field name="name">La Thị Châu</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_marketing_nv"/>
+        <field name="work_email">la.thi.chau@namviet.com</field>
+        <field name="job_title">Nhân viên Marketing</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_marketing_2_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_marketing_manager_nv"/>
+    </record>
+
+    <record id="employee_marketing_3_nv" model="hr.employee">
+        <field name="name">Tăng Văn Đức</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_marketing_nv"/>
+        <field name="work_email">tang.van.duc@namviet.com</field>
+        <field name="job_title">Nhân viên Marketing</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_marketing_3_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_marketing_manager_nv"/>
+    </record>
+
+    <record id="employee_marketing_4_nv" model="hr.employee">
+        <field name="name">Cao Thị Em</field>
+        <field name="company_id">1</field>
+        <field name="department_id" ref="sgc_monitoring_management.department_marketing_nv"/>
+        <field name="work_email">cao.thi.em@namviet.com</field>
+        <field name="job_title">Nhân viên Marketing</field>
+        <field name="user_id" ref="sgc_monitoring_management.user_marketing_4_nv"/>
+        <field name="parent_id" ref="sgc_monitoring_management.employee_marketing_manager_nv"/>
+    </record>
+</odoo>

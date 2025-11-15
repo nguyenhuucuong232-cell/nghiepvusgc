@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_bg_mau_mtld_template">
+        <t t-call="web.basic_layout">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
+            <t t-set="company" t-value="doc.env.company"/>
+            <div class="header">
+                <div class="row" style="border-bottom: 1px solid #333;">
+                    <div class="col-9" style="font-family: Times New Roman; font-size: 14px; max-height: 90%;">
+                        <h5 style="font-weight: 700; margin-bottom:0; color:#1e94d2"><span t-esc="company.name"/></h5>
+                        <p style="margin-bottom: 0;padding:0;"><strong>Trụ sở: </strong><span t-esc="company.street"/></p>
+                        <p style="margin-bottom: 0;padding:0;"><strong>VP Hà Nội: </strong><span t-esc="company.street2"/></p>
+                        <p style="margin-bottom: 0;padding:0;"><strong>VPGD/PTN: </strong><span t-esc="company.street3"/></p>
+                        <div class="row" style="font-size: 12px;">
+                            <div class="col-4">
+                                <p style="margin-bottom: 0;padding:0;"><strong>Email: </strong><span t-esc="company.email"/></p>
+                            </div>
+                            <div class="col-4">
+                                <p style="margin-bottom: 0;padding:0;"><strong>Website: </strong><span t-esc="company.website"/></p>
+                            </div>
+                            <div class="col-4">
+                                <p style="margin-bottom: 0;padding:0;"><strong>Hotline: </strong><span t-esc="company.hotline"/></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3 float-right">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 30mm;width: 100%;" alt="Logo"/>
+                    </div>
+                </div>
+            </div>
+            <div class='page' style="font-family: Times New Roman; font-size: 15px; max-height: 90%;">
+                <div class="oe_structure"/>
+                <div class="text-center pt-2 pb-2" style="padding-top: 30px;padding-bottom: 30px;">
+                    <h2 style="font-weight: 900; margin-bottom:0">QUOTATION</h2>
+                    <p style="margin-bottom: 0;font-size: 1.6rem;padding-left: 5px;padding-right: 5px;"><t t-esc="doc.quote_content"/></p>
+                </div>
+                <div class="clearfix"/>
+                <div class="row">
+                    <div class="col-9">
+                        <strong><u>Customer:</u> <span t-esc="doc.partner_id.name"/></strong><br/>
+                        <span>Address: </span><span t-esc="get_company_address(doc.partner_id)"/><br/>
+                        <span>Tax Code: <t t-esc="doc.partner_id and doc.partner_id.vat or ''"/></span><br/>
+                    </div>
+                    <div style="width: 5%"></div>
+                    <div class="col-3" style="width: 20%">
+                        Day: <span t-esc="doc.date_order.strftime('%d/%m/%Y')"/><br/>
+                        Number: <span t-esc="doc.name"/><br/>
+                        Currency Type: <t t-esc="doc.pricelist_id and doc.pricelist_id.currency_id and doc.pricelist_id.currency_id.name or ''"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-5">
+                        <strong><u>Contact person:</u></strong> <span t-esc="doc.contact_id.name"/><br/>
+                        <strong>Phone:</strong> <span t-esc="doc.contact_id.phone"/><br/>
+                        <strong>Mail:</strong> <span t-esc="doc.contact_id.email"/>
+                    </div>
+                    <div class="col-5">
+                        <strong><u>Executor:</u></strong> <span t-esc="doc.user_id and doc.user_id.partner_id.name or ''"/><br/>
+                        <strong>Phone:</strong> <span t-esc="doc.user_id and doc.user_id.partner_id.phone or ''"/><br/>
+                        <strong>Mail:</strong> <span t-esc="doc.user_id and doc.user_id.partner_id.email or ''"/>
+                    </div>
+                    <div class="col-2">
+                        <img t-att-src="image_data_uri(doc.order_qr_code)"/>
+                    </div>
+                </div>
+                <p style="font-style: italic;margin-bottom: 1px;" class="text-center">Thank you very much for Your interest in the services we provide. We are pleased to send You the detailed price
+                    list of environmental services as follows:</p>
+
+                <table class="table" style="width: 98%; margin-left: auto; margin-right: auto;">
+                    <!-- <t t-esc="page"/> -->
+                    <thead>
+                        <tr style="background-color: yellow;">
+                            <th>No.</th>
+                            <th>Targets</th>
+                            <th style="min-width: 62px;">Uom</th>
+                            <th>Quantity</th>
+                            <t t-if="doc.have_frequency">
+                                <th>Frequency</th>
+                            </t>
+                            <th>Price Unit</th>
+                            <th>Into money</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="order_line" t-value="get_lines(doc)"/>
+                        <t t-set="roman" t-value="0"/>
+                        <t t-foreach="get_lines(doc)" t-as="gline">
+                            <t t-set="value" t-value="order_line[gline]"/>
+                            <t t-set="count" t-value="1"/>
+                            <tr t-if="gline != '/'" style="font-weight: 600" class="text-center">
+                                <t t-set="roman" t-value="roman + 1"/>
+                                <td><span t-esc="intToRoman(roman)"/></td>
+                                <t t-if="doc.have_frequency">
+                                    <td style="text-align: left" colspan="4"><span t-esc="gline"/></td>
+                                </t>
+                                <t t-else="">
+                                    <td style="text-align: left" colspan="3"><span t-esc="gline"/></td>
+                                </t>
+                                <td></td>
+                                <td style="text-align: right"><span t-esc="format_float_number(int(value['total']))"/></td>
+                                <t t-set="count" t-value="0"/>
+                            </tr>
+
+                            <tr t-foreach="value['lines']" t-as="line" class="text-center">
+                                <t t-if="not line.display_type">
+                                    <td><span t-esc="count"/></td>
+                                    <td style="text-align: left" name="td_name"><span t-field="line.name"/></td>
+                                    <td><span t-esc="line.product_uom.name"/></td>
+                                    <td><span t-esc="format_float_number(line.product_uom_qty)"/></td>
+                                    <t t-if="doc.have_frequency">
+                                        <td><span t-esc="format_float_number(line.frequency)"/></td>
+                                    </t>
+
+                                    <td style="text-align: right"><span t-esc="format_float_number(int(line.price_unit))"/></td>
+                                    <td style="text-align: right"><span t-esc="format_float_number(int(line.price_subtotal))"/></td>
+                                </t>
+                                <t t-set="count" t-value="count + 1"/>
+                            </tr>
+                        </t>
+                        <tr style="font-weight: bold">
+                            <t t-if="doc.have_frequency">
+                                <td colspan="6" class="text-center" style="padding-top: 5px !important">TOTAL</td>
+                            </t>
+                            <t t-else="">
+                                <td colspan="5" class="text-center" style="padding-top: 5px !important">TOTAL</td>
+                            </t>
+
+
+                            <td style="text-align: right"><span t-esc="format_float_number(round(doc.amount_untaxed))"/></td>
+                        </tr>
+                        <tr t-if="doc.customer_discount" style="font-weight: bold">
+                            <t t-if="doc.have_frequency">
+                                <td colspan="6" class="text-center" style="padding-top: 5px !important">CUSTOMER DISCOUNT</td>
+                            </t>
+                            <t t-else="">
+                                <td colspan="5" class="text-center" style="padding-top: 5px !important">CUSTOMER DISCOUNT</td>
+                            </t>
+
+                            <td style="text-align: right"><span t-esc="format_float_number(round(doc.customer_discount))"/></td>
+                        </tr>
+                        <tr t-if="doc.customer_discount" style="font-weight: bold">
+                            <t t-if="doc.have_frequency">
+                                <td colspan="6" class="text-center" style="padding-top: 5px !important">REMAINING PRICE AFTER DISCOUNT</td>
+                            </t>
+                            <t t-else="">
+                                <td colspan="5" class="text-center" style="padding-top: 5px !important">REMAINING PRICE AFTER DISCOUNT</td>
+                            </t>
+
+                            <td style="text-align: right"><span t-esc="format_float_number(round(doc.price_after_discount))"/></td>
+                        </tr>
+                        <tr style="font-weight: bold" t-foreach="get_line_tax(doc)" t-as="group_tax">
+                            <t t-if="doc.have_frequency">
+                                <td colspan="6" class="text-center" style="padding-top: 3px !important"><span t-esc="group_tax['tax_group_name']"/></td>
+                            </t>
+                            <t t-else="">
+                                <td colspan="5" class="text-center" style="padding-top: 3px !important"><span t-esc="group_tax['tax_group_name']"/></td>
+                            </t>
+
+                            <td style="text-align: right"><span t-esc="format_float_number(round(group_tax['tax_group_amount']))"/></td>
+                        </tr>
+                        <tr style="font-weight: bold">
+                            <t t-if="doc.have_frequency">
+                                <td colspan="6" class="text-center" style="padding-top: 5px !important">TOTAL COST</td>
+                            </t>
+                            <t t-else="">
+                                <td colspan="5" class="text-center" style="padding-top: 5px !important">TOTAL COST</td>
+                            </t>
+
+
+                            <td style="text-align: right"><span t-esc="format_float_number(round(get_total(doc)))"/></td>
+                        </tr>
+                        <tr>
+                            <t t-if="doc.have_frequency">
+                                <td colspan="6"><strong><u>In words:</u></strong> <span t-esc="amount_to_text(round(get_total(doc)))"/></td>
+                            </t>
+                            <t t-else="">
+                                <td colspan="5"><strong><u>In words:</u></strong> <span t-esc="amount_to_text(round(get_total(doc)))"/></td>
+                            </t>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div>
+                    <strong><u>*Note:</u></strong>
+                    <span t-raw="doc.note"/>
+                </div>
+                <div class="row">
+                    <div class="col-6 text-center">
+                        <h6><b>NGƯỜI LẬP</b></h6>
+                    </div>
+                    <div class="col-6 text-center">
+                        <h6><b>XÁC NHẬN KHÁCH HÀNG</b></h6>
+                    </div>
+                </div>
+                <!-- 	             <div class="row">
+                                    <div class="col-6 text-center">
+                                    </div>
+                                    <div class="col-6 text-center">
+                                        <div>
+                                            <table class="col-6 table-borderless" style="width: 98%; margin-left: auto; margin-right: auto;">
+                                            <tbody>
+                                                <t t-foreach="doc.sign_bb_ids" t-as="line">
+                                                    <tr>
+                                                        <td class="text-center"><span t-field="line.job_position"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center"></td>
+                                                    </tr>
+                                                     <tr>
+                                                        <td class="text-center"></td>
+                                                    </tr>
+                                                     <tr>
+                                                        <td class="text-center"></td>
+                                                    </tr>
+                                                    <tr style="font-weight: normal;">
+                                                        <td class="text-center">Sign By: <span t-field="line.user_id.name"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center">Sign Date: <span t-field="line.date_sign"/></td>
+                                                    </tr>
+                                                    <tr style="font-weight: bold;">
+                                                        <td class="text-center"><span t-field="line.user_id.name"/></td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                                </div>
+                                    </div>
+                                </div> -->
+                <!-- <div class="row" style="page-break-inside: avoid">
+                    <div class="col-6 text-center">
+                        <b style="font-size: 15px">CUSTOMER CONFIRMATION</b>
+                    </div>
+                    <div class="col-6 text-center">
+                        <b style="font-size: 15px" t-esc="company.name"/>
+                    </div>
+                </div> -->
+                <style>
+                    td, tr, th {
+                        border: 1px solid black;
+                        page-break-inside: avoid;
+                        vertical-align: middle !important;
+                        page-break-inside: avoid;
+                        padding: 0 1px !important;
+                    }
+
+                    th {
+                        padding: 8px !important;
+                        white-space: nowrap;
+                    }
+
+                    td, th {
+                        border-width: 1px !important;
+                    }
+                </style>
+            </div>
+            <div class="footer" style="padding-top: 10px;">
+                <div class="row" style="font-size:15px; border-top: 1px solid; ">
+                    <div class="col-12" style="text-align: right !important;font-family: Times New Roman;font-size: 15px;">
+                        <div class="row">
+                            <div class="col-8" style="text-align: left !important; padding-top: 5px;">Báo giá mẫu số: <t t-esc="doc.sale_order_template_id.number_quotation"/></div>
+                            <div class="col-4">Page <span class="page"/> / <span class="topage"/></div>
+                        </div>
+                    </div>
+                    <div class="col-12" style="text-align: left !important;font-family: Times New Roman;font-size: 15px;">
+                        <span t-raw="doc.company_id.ios"/>
+                    </div>
+                </div>
+            </div>
+
+        </t>
+    </template>
+
+    <template id="report_bg_mau_mtld_view">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="biz_client_hsevn.report_bg_mau_mtld_template" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

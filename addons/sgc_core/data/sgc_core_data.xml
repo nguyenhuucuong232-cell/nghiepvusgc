@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- sgc_core business records for confirmed orders -->
+    <record id="signed_contract_1" model="signed.contract">
+        <field name="order_id" ref="order_1"/>
+        <field name="partner_id" ref="partner_thepviet"/>
+        <field name="name">Hợp đồng Quan trắc Công ty Thép Việt</field>
+    </record>
+    <record id="project_1" model="project.project">
+        <field name="name">Dự án Quan trắc Thép Việt</field>
+        <field name="partner_id" ref="partner_thepviet"/>
+        <field name="order_id" ref="order_1"/>
+    </record>
+    <record id="task_1" model="project.task">
+        <field name="name">Lấy mẫu khí thải Thép Việt</field>
+        <field name="project_id" ref="project_1"/>
+        <field name="user_id" ref="user_lab_1"/>
+    </record>
+    <record id="signed_contract_2" model="signed.contract">
+        <field name="order_id" ref="order_2"/>
+        <field name="partner_id" ref="partner_thanhtcong"/>
+        <field name="name">Hợp đồng Quan trắc Dệt Thành Công</field>
+    </record>
+    <record id="project_2" model="project.project">
+        <field name="name">Dự án Quan trắc Dệt Thành Công</field>
+        <field name="partner_id" ref="partner_thanhtcong"/>
+        <field name="order_id" ref="order_2"/>
+    </record>
+    <record id="task_2" model="project.task">
+        <field name="name">Lấy mẫu tiếng ồn Dệt Thành Công</field>
+        <field name="project_id" ref="project_2"/>
+        <field name="user_id" ref="user_lab_2"/>
+    </record>
+    <record id="signed_contract_3" model="signed.contract">
+        <field name="order_id" ref="order_3"/>
+        <field name="partner_id" ref="partner_hoabinh"/>
+        <field name="name">Hợp đồng Quan trắc Xây dựng Hòa Bình</field>
+    </record>
+    <record id="project_3" model="project.project">
+        <field name="name">Dự án Quan trắc Xây dựng Hòa Bình</field>
+        <field name="partner_id" ref="partner_hoabinh"/>
+        <field name="order_id" ref="order_3"/>
+    </record>
+    <record id="task_3" model="project.task">
+        <field name="name">Lấy mẫu nước thải Hòa Bình</field>
+        <field name="project_id" ref="project_3"/>
+        <field name="user_id" ref="user_lab_1"/>
+    </record>
+</odoo>

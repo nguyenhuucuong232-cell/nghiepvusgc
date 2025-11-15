@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="inherit_purchase_order_view_search" model="ir.ui.view">
+        <field name="name">inherit.purchase.order.view.search</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="customer_code"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="inherit_purchase_order_view_search_tow" model="ir.ui.view">
+        <field name="name">inherit.purchase.order.view.search.two</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="customer_code"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

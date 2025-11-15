@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sampling_record_view_form" model="ir.ui.view">
+        <field name="name">sampling.record.form</field>
+        <field name="model">sampling.record</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" string="Start" class="btn-primary" type="object" invisible="state not in ('new')"/>
+                    <button name="action_cancel" string="Cancel" class="btn-primary" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,processing,done,canceled"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="number_record" readonly="state in ('canceled')"/>
+                            <field name="title" readonly="state in ('canceled')"/>
+                            <field name="date_founded" readonly="state in ('canceled')"/>
+                            <field name="project" readonly="state in ('canceled','processing')"/>
+                            <field name="partner_record_id" readonly="state in ('canceled','processing')" options="{'no_quick_create': True, 'no_create_edit': True}"/>
+                            <field name="partner_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="observing_agency_id" readonly="state in ('canceled','processing')"/>
+                            <field name="start_date"/>
+                        </group>
+                        <group string="Order - Contract">
+                            <!-- <field name="order_id" attrs="{'invisible': [('signed_contract_id','!=',False)],'readonly': [('state','in',['canceled','processing'])]}"  options="{'no_create': True}"/> -->
+                            <field name="signed_contract_id" readonly="state in ('canceled','processing')" options="{'no_create': True}"/>
+                            <field name="date_sign" readonly="state not in ('new','processing','done','canceled')"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="content"/>
+                    </group>
+                    <group>
+                        <group string="Representative sign">
+                            <field name="cus_rep_id" domain="[('id','in',partner_ids)]" readonly="state in ('canceled','processing')" options="{'no_quick_create': True, 'no_create_edit': True}"/>
+                            <field name="cp_rep_id" readonly="state in ('canceled','processing')"/>
+                        </group>
+                        <group string="Execution time">
+                            <field name="from_date" readonly="state in ('canceled','processing')"/>
+                            <field name="to_date" readonly="state in ('canceled','processing')"/>
+                            <field name="print_signer" readonly="state in ('canceled','processing')"/>
+                        </group>
+                    </group>
+                    <field name="sampling_record_line_ids" widget="section_and_note_one2many" mode="tree" readonly="state in ('canceled','processing')">
+                        <tree editable="bottom">
+                            <control>
+                                <create string="Add a Line"/>
+                                <create string="Add a section" context="{'default_display_type':'line_section'}"/>
+                                <create string="Add a note" context="{'default_display_type':'line_note'}"/>
+                            </control>
+                            <field name="sequence" widget="handle"/>
+                            <field name="display_type" force_save="1" invisible="1"/>
+                            <field name="stt"/>
+                            <field name="product_id"/>
+                            <field name="name" widget="section_and_note_text"/>
+                            <field name="quantity"/>
+                            <field name="uom_id"/>
+                            <field name="note"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="sampling_record_view_tree" model="ir.ui.view">
+        <field name="name">sampling.target.tree</field>
+        <field name="model">sampling.record</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc">
+                <field name="number_record"/>
+                <field name="date_founded"/>
+                <field name="partner_record_id"/>
+                <field name="project"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sampling_record_action" model="ir.actions.act_window">
+        <field name="name">Sampling Record</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sampling.record</field>
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+    <record id="view_sampling_record_search" model="ir.ui.view">
+        <field name="name">view.sampling.record.search</field>
+        <field name="model">sampling.record</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="number_record"/>
+                <field name="customer_code"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

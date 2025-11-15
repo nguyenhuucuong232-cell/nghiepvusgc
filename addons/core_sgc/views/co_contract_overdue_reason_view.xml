@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="co_contract_overdue_reason_tree_view" model="ir.ui.view">
+            <field name="name">co.contract.overdue.reason.tree</field>
+            <field name="model">co.contract.overdue.reason</field>
+            <field name="arch" type="xml">
+                <tree string="Contract Overdue Reason" editable="bottom">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="co_contract_overdue_reason_search_view" model="ir.ui.view">
+            <field name="name">co.contract.overdue.reason.search</field>
+            <field name="model">co.contract.overdue.reason</field>
+            <field name="arch" type="xml">
+                <search string="Contract Overdue Reason">
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="co_contract_overdue_reason_act_window" model="ir.actions.act_window">
+            <field name="name">Contract Overdue Reason</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">co.contract.overdue.reason</field>
+            <field name="view_mode">tree</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Contract Overdue Reason.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

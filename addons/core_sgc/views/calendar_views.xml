@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_calendar_event_form_inherited_hsevn" model="ir.ui.view">
+        <field name="name">calendar.event.form.calendar_hsevn</field>
+        <field name="model">calendar.event</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ids']" position="attributes">
+                <attribute name="domain">[]</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="calendar_search_view_inherit" model="ir.ui.view">
+        <field name="name">calendar.event.search.view.inherit</field>
+        <field name="model">calendar.event</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ids']" position="after">
+                <field string="Customer Code" name="customer_code"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

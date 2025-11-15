@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <!-- Tạo user accounts cho nhân viên -->
+    <record id="user_it_manager" model="res.users">
+        <field name="name">Nguyễn Văn An</field>
+        <field name="login">nguyen.van.an@sgc.com</field>
+        <field name="email">nguyen.van.an@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_erp_manager'), ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_it_1" model="res.users">
+        <field name="name">Trần Thị Bình</field>
+        <field name="login">tran.thi.binh@sgc.com</field>
+        <field name="email">tran.thi.binh@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_it_2" model="res.users">
+        <field name="name">Lê Văn Cường</field>
+        <field name="login">le.van.cuong@sgc.com</field>
+        <field name="email">le.van.cuong@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_it_3" model="res.users">
+        <field name="name">Phạm Thị Dung</field>
+        <field name="login">pham.thi.dung@sgc.com</field>
+        <field name="email">pham.thi.dung@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_it_4" model="res.users">
+        <field name="name">Hoàng Văn Em</field>
+        <field name="login">hoang.van.em@sgc.com</field>
+        <field name="email">hoang.van.em@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_hr_manager" model="res.users">
+        <field name="name">Đỗ Thị Phương</field>
+        <field name="login">do.thi.phuong@sgc.com</field>
+        <field name="email">do.thi.phuong@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('hr.group_hr_manager'), ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_hr_1" model="res.users">
+        <field name="name">Vũ Văn Giang</field>
+        <field name="login">vu.van.giang@sgc.com</field>
+        <field name="email">vu.van.giang@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_hr_2" model="res.users">
+        <field name="name">Bùi Thị Hoa</field>
+        <field name="login">bui.thi.hoa@sgc.com</field>
+        <field name="email">bui.thi.hoa@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_hr_3" model="res.users">
+        <field name="name">Đinh Văn Khoa</field>
+        <field name="login">dinh.van.khoa@sgc.com</field>
+        <field name="email">dinh.van.khoa@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_hr_4" model="res.users">
+        <field name="name">Ngô Thị Linh</field>
+        <field name="login">ngo.thi.linh@sgc.com</field>
+        <field name="email">ngo.thi.linh@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_finance_manager" model="res.users">
+        <field name="name">Trương Văn Minh</field>
+        <field name="login">truong.van.minh@sgc.com</field>
+        <field name="email">truong.van.minh@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_finance_1" model="res.users">
+        <field name="name">Lý Thị Nga</field>
+        <field name="login">ly.thi.nga@sgc.com</field>
+        <field name="email">ly.thi.nga@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_finance_2" model="res.users">
+        <field name="name">Tô Văn Phong</field>
+        <field name="login">to.van.phong@sgc.com</field>
+        <field name="email">to.van.phong@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_finance_3" model="res.users">
+        <field name="name">Đặng Thị Quyên</field>
+        <field name="login">dang.thi.quyen@sgc.com</field>
+        <field name="email">dang.thi.quyen@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_finance_4" model="res.users">
+        <field name="name">Mai Văn Sơn</field>
+        <field name="login">mai.van.son@sgc.com</field>
+        <field name="email">mai.van.son@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_sales_manager" model="res.users">
+        <field name="name">Vương Thị Trang</field>
+        <field name="login">vuong.thi.trang@sgc.com</field>
+        <field name="email">vuong.thi.trang@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_sales_1" model="res.users">
+        <field name="name">Châu Văn Tùng</field>
+        <field name="login">chau.van.tung@sgc.com</field>
+        <field name="email">chau.van.tung@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_sales_2" model="res.users">
+        <field name="name">Lâm Thị Uyên</field>
+        <field name="login">lam.thi.uyen@sgc.com</field>
+        <field name="email">lam.thi.uyen@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_sales_3" model="res.users">
+        <field name="name">Hà Văn Vinh</field>
+        <field name="login">ha.van.vinh@sgc.com</field>
+        <field name="email">ha.van.vinh@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_sales_4" model="res.users">
+        <field name="name">Đào Thị Xuân</field>
+        <field name="login">dao.thi.xuan@sgc.com</field>
+        <field name="email">dao.thi.xuan@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_marketing_manager" model="res.users">
+        <field name="name">Phan Văn Yên</field>
+        <field name="login">phan.van.yen@sgc.com</field>
+        <field name="email">phan.van.yen@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_marketing_1" model="res.users">
+        <field name="name">Thái Thị Ánh</field>
+        <field name="login">thai.thi.anh@sgc.com</field>
+        <field name="email">thai.thi.anh@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_marketing_2" model="res.users">
+        <field name="name">La Văn Bình</field>
+        <field name="login">la.van.binh@sgc.com</field>
+        <field name="email">la.van.binh@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_marketing_3" model="res.users">
+        <field name="name">Tăng Thị Châu</field>
+        <field name="login">tang.thi.chau@sgc.com</field>
+        <field name="email">tang.thi.chau@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="user_marketing_4" model="res.users">
+        <field name="name">Cao Văn Đức</field>
+        <field name="login">cao.van.duc@sgc.com</field>
+        <field name="email">cao.van.duc@sgc.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+</data>
+</odoo>

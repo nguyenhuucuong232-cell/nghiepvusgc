@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_form_view_form" model="ir.ui.view">
+        <field name="name">contract.form.form</field>
+        <field name="model">contract.form</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name_sample"/>
+                        </group>
+                        <group>
+                            <field name="contract_type_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="last_adjustment_date"/>
+                            <field name="explain"/>
+                        </group>
+                        <group>
+                            <field name="product_of_contract"/>
+                            <field name="contract_quality"/>
+                            <field name="formality_contract"/>
+                        </group>
+
+                        <field name="textual_basis" widget="html"/>
+                        <field name="terms" widget="html"/>
+                        <field name="history_contract_form_ids" readonly="1">
+                            <tree>
+                                <field name="performer_id"/>
+                                <field name="implementation_date"/>
+                                <field name="field_adjust"/>
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="contract_form_view_tree" model="ir.ui.view">
+        <field name="name">contract.form.tree</field>
+        <field name="model">contract.form</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc">
+                <field name="name_sample"/>
+                <field name="last_adjustment_date"/>
+                <field name="explain"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="contract_form_action" model="ir.actions.act_window">
+        <field name="name">Contract Form</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">contract.form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

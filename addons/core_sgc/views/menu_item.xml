@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menu Contract form -->
+
+    <!-- Menu Signed Contract -->
+    <!-- <menuitem name="Signed Contract"
+        id="signed_contract_parent_menu"
+        sequence="10"/>
+
+    <menuitem action="biz_client_hsevn.signed_contract_action" name="Signed Contract" id="signed_contract_menu" parent="biz_client_hsevn.signed_contract_parent_menu" sequence="1"/>
+
+    <menuitem name="Reports" 
+            parent="biz_client_hsevn.signed_contract_parent_menu" 
+            id="signed_contract_reports" 
+            sequence="10"/>
+
+        <menuitem action="biz_client_hsevn.contract_form_action" id="contract_form_menu" parent="biz_client_hsevn.signed_contract_reports" sequence="0"/>
+        <menuitem action="biz_client_hsevn.handover_document_minutes_action" id="handover_document_minutes_menu" parent="biz_client_hsevn.signed_contract_reports" sequence="1"/>
+        <menuitem action="biz_client_hsevn.acceptance_minute_action" id="acceptance_minute_menu" parent="biz_client_hsevn.signed_contract_reports" sequence="2"/>
+        <menuitem action="biz_client_hsevn.recommend_payment_action" id="recommend_payment_menu" parent="biz_client_hsevn.signed_contract_reports" sequence="3"/>
+
+    <menuitem name="Configuration" 
+            parent="biz_client_hsevn.signed_contract_parent_menu" 
+            id="signed_contract_configuration"
+            sequence="20"/>
+
+        <menuitem action="biz_client_hsevn.contract_type_action" id="contract_type_menu" parent="biz_client_hsevn.signed_contract_configuration" sequence="0"/>
+        <menuitem action="biz_client_hsevn.handover_formality_action" id="handover_formality_menu" parent="biz_client_hsevn.signed_contract_configuration" sequence="1"/>
+        <menuitem action="biz_client_hsevn.handover_document_action" id="handover_document_menu" parent="biz_client_hsevn.signed_contract_configuration" sequence="2"/>
+    <menuitem action="biz_client_hsevn.sampling_record_action" id="sampling_record_menu" parent="biz_client_hsevn.signed_contract_reports" sequence="1"/>
+    <menuitem action="biz_client_hsevn.contract_type_action" id="contract_type_menu" parent="biz_client_hsevn.signed_contract_configuration" sequence="0"/> -->
+
+    <!-- SALES -->
+
+
+</odoo>

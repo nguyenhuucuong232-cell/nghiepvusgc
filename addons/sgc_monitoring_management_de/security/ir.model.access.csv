@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sgc_monitoring_test,access.sgc.monitoring.test,model_sgc_monitoring_test,base.group_user,1,1,1,1
+access_sgc_monitoring_bom,access.sgc.monitoring.bom,model_sgc_monitoring_bom,base.group_user,1,1,1,1
+access_sgc_monitoring_stage,access.sgc.monitoring.stage,model_sgc_monitoring_stage,base.group_user,1,1,1,1
+access_sgc_monitoring_sop,access.sgc.monitoring.sop,model_sgc_monitoring_sop,base.group_user,1,1,1,1
+access_sgc_equipment_accessory,access.sgc.equipment.accessory,model_sgc_equipment_accessory,base.group_user,1,1,1,1
+access_sgc_micro_strain,access.sgc.micro.strain,model_sgc_micro_strain,base.group_user,1,1,1,1
+access_sgc_department_convention,access.sgc.department.convention,model_sgc_department_convention,base.group_user,1,1,1,1
+access_sgc_equipment_borrow_history,access.sgc.equipment.borrow.history,model_sgc_equipment_borrow_history,base.group_user,1,1,1,1

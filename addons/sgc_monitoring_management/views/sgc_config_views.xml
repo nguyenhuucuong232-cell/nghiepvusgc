@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sgc_monitoring_sop_tree" model="ir.ui.view">
+        <field name="name">sgc.monitoring.sop.tree</field>
+        <field name="model">sgc.monitoring.sop</field>
+        <field name="arch" type="xml">
+            <list string="Quy trình (SOPs)">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="version"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="authoring_department_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sgc_monitoring_sop_form" model="ir.ui.view">
+        <field name="name">sgc.monitoring.sop.form</field>
+        <field name="model">sgc.monitoring.sop</field>
+        <field name="arch" type="xml">
+            <form string="Quy trình (SOP)">
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="version"/>
+                        <field name="release_date"/>
+                        <field name="reference_standard"/>
+                        <field name="sample_type"/>
+                        <field name="authoring_department_id"/>
+                        <field name="attachment_id" widget="many2one_binary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_sgc_monitoring_sop" model="ir.actions.act_window">
+        <field name="name">Quy trình (SOPs)</field>
+        <field name="res_model">sgc.monitoring.sop</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_sgc_monitoring_stage_tree" model="ir.ui.view">
+        <field name="name">sgc.monitoring.stage.tree</field>
+        <field name="model">sgc.monitoring.stage</field>
+        <field name="arch" type="xml">
+            <list string="Công đoạn">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="sop_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="department_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_sgc_monitoring_stage_form" model="ir.ui.view">
+        <field name="name">sgc.monitoring.stage.form</field>
+        <field name="model">sgc.monitoring.stage</field>
+        <field name="arch" type="xml">
+            <form string="Công đoạn">
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="sop_id"/>
+                        <field name="activity_type"/>
+                        <field name="department_id"/>
+                        <field name="work_location"/>
+                        <field name="required_skill"/>
+                        <field name="safety_note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_sgc_monitoring_stage" model="ir.actions.act_window">
+        <field name="name">Công đoạn</field>
+        <field name="res_model">sgc.monitoring.stage</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_sgc_micro_strain_tree" model="ir.ui.view">
+        <field name="name">sgc.micro.strain.tree</field>
+        <field name="model">sgc.micro.strain</field>
+        <field name="arch" type="xml">
+            <list string="Chủng Vi sinh">
+                <field name="code"/>
+                <field name="science_name"/>
+                <field name="collection_code"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="responsible_user_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_sgc_micro_strain" model="ir.actions.act_window">
+        <field name="name">Chủng Vi sinh</field>
+        <field name="res_model">sgc.micro.strain</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_sgc_equipment_accessory_tree" model="ir.ui.view">
+        <field name="name">sgc.equipment.accessory.tree</field>
+        <field name="model">sgc.equipment.accessory</field>
+        <field name="arch" type="xml">
+            <list string="Phụ kiện">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="main_equipment_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_sgc_equipment_accessory" model="ir.actions.act_window">
+        <field name="name">Phụ kiện</field>
+        <field name="res_model">sgc.equipment.accessory</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_sgc_department_convention" model="ir.actions.act_window">
+        <field name="name">Quy ước Phòng ban</field>
+        <field name="res_model">sgc.department.convention</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
